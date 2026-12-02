@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CALL CENTER 213 - Real & Simulation Lab</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:16px;
+ background:#080d19;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+
+.container{
+ max-width:750px;
+ margin:auto;
+}
+
+h1{
+ color:#ffd05c;
+ font-size:27px;
+}
+
+.subtitle{
+ color:#aabbd0;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+.dragon{
+ font-size:70px;
+ animation:float 3s infinite;
+ filter:drop-shadow(0 0 20px #ffd05c);
+}
+
+@keyframes float{
+ 50%{transform:translateY(-9px)}
+}
+
+.card{
+ padding:17px;
+ margin:18px 0;
+ background:#141c30;
+ border:1px solid #bc83ff;
+ border-radius:20px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+.phone{
+ padding:18px 8px;
+ border:2px solid var(--aura);
+ border-radius:25px;
+ background:linear-gradient(145deg,#242640,#080e1b);
+ box-shadow:0 0 17px var(--aura);
+}
+
+.avatar{
+ font-size:45px;
+ animation:float 3s infinite;
+ filter:drop-shadow(0 0 10px var(--aura));
+}
+
+.display{
+ color:var(--aura);
+ font-size:28px;
+ font-weight:bold;
+ margin:20px 0;
+}
+
+.state{
+ color:#aabbd0;
+ font-size:12px;
+ min-height:32px;
+}
+
+button{
+ width:100%;
+ padding:15px 8px;
+ margin:6px 0;
+ border:1px solid #536078;
+ border-radius:13px;
+ background:#24334c;
+ color:white;
+ font-weight:bold;
+ font-size:13px;
+ cursor:pointer;
+}
+
+button:disabled{opacity:.35}
+
+.green{background:#126c50}
+.red{background:#802d40}
+.gold{background:#846126}
+
+.selected{
+ border:2px solid #ffd05c;
+ box-shadow:0 0 15px #ffd05c60;
+}
+
+.ringing{
+ animation:ringGlow 1.3s infinite;
+}
+
+@keyframes ringGlow{
+ 50%{
+  box-shadow:0 0 28px #37e6ff;
+  transform:translateY(-4px);
+ }
+}
+
+.wave{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:4px;
+ height:60px;
+}
+
+.wave span{
+ width:4px;
+ height:5px;
+ border-radius:8px;
+ background:#41ffaa;
+}
+
+.wave.active span{
+ animation:signal .8s infinite;
+ box-shadow:0 0 9px #41ffaa;
+}
+
+@keyframes signal{
+ 50%{height:48px}
+}
+
+#clock{
+ font-size:32px;
+ font-family:monospace;
+ color:#41ffaa;
+ margin:12px;
+}
+
+#alert{
+ text-align:left;
+ line-height:1.7;
+ color:#ffd05c;
+ font-size:13px;
+ padding:13px;
+ border:1px solid #ffd05c60;
+ border-radius:14px;
+}
+
+.check{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:15px 5px;
+ text-align:left;
+ border-bottom:1px solid #ffffff20;
+ font-size:14px;
+}
+
+input[type=checkbox]{
+ width:22px;
+ height:22px;
+ accent-color:#41ffaa;
+}
+
+#journal{
+ height:150px;
+ overflow:auto;
+ background:#050b15;
+ padding:12px;
+ border-radius:12px;
+ color:#41ffaa;
+ font-family:monospace;
+ font-size:11px;
+ text-align:left;
+ line-height:1.8;
+}
+
+footer{
+ color:#8498b5;
+ font-size:11px;
+ line-height:2;
+ padding:25px 0;
+}
+
+[hidden]{display:none!important}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="subtitle">
+ ● GRAND LINE TECHNOLOGY V15.1
+</div>
+
+<div class="dragon">🐉🎧</div>
+
+<h1>🇩🇿 CALL CENTER 213</h1>
+
+<div class="subtitle">
+ REAL & SIMULATION LAB
+</div>
+
+<p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧 🇩🇪 🇺🇸</p>
+
+<section class="card">
+
+<h2>⚡ Sélection du mode</h2>
+
+<button id="real"
+onclick="selectMode('real')">
+ 📞 REAL TEST
+</button>
+
+<button id="normal"
+class="selected"
+onclick="selectMode('normal')">
+ ⚡ NORMAL SIMULATION
+</button>
+
+<button id="fiction"
+onclick="selectMode('fiction')">
+ 🎭 FICTION SIMULATION
+</button>
+
+</section>
+
+<section class="card" id="realPanel" hidden>
+
+<h2>📱 Diagnostic réel</h2>
+
+<p>
+ Effectue tes appels depuis l'application
+ Téléphone de tes propres appareils.
+ Renseigne ensuite les résultats ici.
+</p>
+
+<div class="grid">
+
+ <div class="phone" style="--aura:#41ffaa">
+  <div class="avatar">🐉📱</div>
+  <h3>TÉLÉPHONE A</h3>
+  <small>Première ligne</small>
+ </div>
+
+ <div class="phone" style="--aura:#37e6ff">
+  <div class="avatar">🔥📱</div>
+  <h3>TÉLÉPHONE B</h3>
+  <small>Seconde ligne</small>
+ </div>
+
+</div>
+
+<label class="check">
+ <input type="checkbox" class="test"
+ onchange="updateTests()">
+ Appel A vers B réussi
+</label>
+
+<label class="check">
+ <input type="checkbox" class="test"
+ onchange="updateTests()">
+ Appel B vers A réussi
+</label>
+
+<label class="check">
+ <input type="checkbox" class="test"
+ onchange="updateTests()">
+ Qualité audio vérifiée
+</label>
+
+<label class="check">
+ <input type="checkbox" class="test"
+ onchange="updateTests()">
+ Véritable numéro de l'appelant vérifié
+</label>
+
+<h3 id="testScore">0 / 4 tests validés</h3>
+
+<button onclick="resetTests()">
+ ↻ RÉINITIALISER LES TESTS
+</button>
+
+</section>
+
+<section class="card" id="simulationPanel">
+
+<h2>🎧 VIRTUAL CALL CENTER</h2>
+
+<p class="subtitle">
+ SIMULATION GRAPHIQUE UNIQUEMENT
+</p>
+
+<div class="grid">
+
+<div class="phone"
+style="--aura:#bc83ff">
+
+ <small>POSTE A</small>
+
+ <div class="avatar">🐉</div>
+
+ <h3>DRAGON</h3>
+
+ <div class="display">LAB-A</div>
+
+ <div class="state" id="stateA">
+  Disponible
+ </div>
+
+</div>
+
+<div class="phone" id="phoneB"
+style="--aura:#37e6ff">
+
+ <small>POSTE B</small>
+
+ <div class="avatar">🔥</div>
+
+ <h3>ACE</h3>
+
+ <div class="display" id="displayB">
+  ---
+ </div>
+
+ <div class="state" id="stateB">
+  Disponible
+ </div>
+
+</div>
+
+</div>
+
+<div class="wave" id="wave"></div>
+
+<div id="clock">00:00</div>
+
+<button class="green" id="start"
+onclick="startSimulation()">
+ 📞 LANCER LA SIMULATION
+</button>
+
+<button class="green" id="answer"
+onclick="answerSimulation()" disabled>
+ 🎧 DÉCROCHER VIRTUELLEMENT
+</button>
+
+<button class="gold" id="hold"
+onclick="holdSimulation()" disabled>
+ ⏸ PAUSE
+</button>
+
+<button class="red" id="stop"
+onclick="stopSimulation()" disabled>
+ ■ TERMINER
+</button>
+
+</section>
+
+<section class="card">
+
+<h2>🛡️ Analyse pédagogique</h2>
+
+<div id="alert">
+ Le mode normal présente une identité
+ virtuelle cohérente.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>🖥️ Journal technique</h2>
+
+<div id="journal"></div>
+
+<button onclick="clearJournal()">
+ 🧹 EFFACER LE JOURNAL
+</button>
+
+</section>
+
+<footer>
+ 🇩🇿 CALL CENTER 213<br>
+ REAL & SIMULATION LAB V15.1<br>
+ GRAND LINE DIGITAL TRAINING<br>
+ 🐉 EXPLORE · LEARN · MASTER
+</footer>
+
+</div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+let mode="normal";
+let state="idle";
+let seconds=0;
+let timer=null;
+
+for(let i=0;i<35;i++){
+
+ const bar=document.createElement("span");
+
+ bar.style.animationDelay=
+  -(i%8)*.1+"s";
+
+ $("wave").appendChild(bar);
+
+}
+
+function log(message){
+
+ const row=document.createElement("div");
+
+ row.textContent=
+  "["+new Date().toLocaleTimeString("fr-FR")+"] "
+  +message;
+
+ $("journal").appendChild(row);
+
+ while($("journal").children.length>100){
+  $("journal").firstChild.remove();
+ }
+
+ $("journal").scrollTop=
+  $("journal").scrollHeight;
+
+}
+
+function selectMode(value){
+
+ stopSimulation(false);
+
+ mode=value;
+
+ ["real","normal","fiction"].forEach(id=>{
+
+  $(id).classList.toggle(
+   "selected",id===mode
+  );
+
+ });
+
+ $("realPanel").hidden=mode!=="real";
+
+ $("simulationPanel").hidden=mode==="real";
+
+ $("displayB").textContent="---";
+
+ $("clock").textContent="00:00";
+
+ const explanations={
+
+  real:"Mode diagnostic : les appels sont effectués manuellement depuis tes téléphones. Le panel ne déclenche aucun appel.",
+
+  normal:"Le poste B présente correctement l'identité virtuelle LAB-A.",
+
+  fiction:"Démonstration fictive : le poste B présente une identité incohérente. Le numéro affiché ne garantit pas l'identité de l'appelant."
+
+ };
+
+ $("alert").textContent=explanations[mode];
+
+ log("Mode sélectionné : "+mode);
+
+}
+
+function startSimulation(){
+
+ if(state!=="idle" || mode==="real")return;
+
+ state="ringing";
+ seconds=0;
+
+ $("clock").textContent="00:00";
+
+ $("stateA").textContent="Appel virtuel";
+
+ $("stateB").textContent="Réception fictive";
+
+ $("displayB").textContent=
+  mode==="normal"?"LAB-A":"LAB-B";
+
+ $("phoneB").classList.add("ringing");
+
+ $("start").disabled=true;
+ $("answer").disabled=false;
+ $("stop").disabled=false;
+
+ log("Simulation graphique démarrée");
+
+}
+
+function answerSimulation(){
+
+ if(state!=="ringing")return;
+
+ state="active";
+
+ $("phoneB").classList.remove("ringing");
+
+ $("stateA").textContent="Session virtuelle";
+ $("stateB").textContent="Session virtuelle";
+
+ $("wave").classList.add("active");
+
+ $("answer").disabled=true;
+ $("hold").disabled=false;
+
+ timer=setInterval(()=>{
+
+  if(state!=="active")return;
+
+  seconds++;
+
+  const m=String(
+   Math.floor(seconds/60)
+  ).padStart(2,"0");
+
+  const s=String(
+   seconds%60
+  ).padStart(2,"0");
+
+  $("clock").textContent=m+":"+s;
+
+ },1000);
+
+ log("Session virtuelle acceptée");
+
+}
+
+function holdSimulation(){
+
+ if(state!=="active" && state!=="hold")
+  return;
+
+ state=state==="active"?"hold":"active";
+
+ const paused=state==="hold";
+
+ $("stateA").textContent=
+  paused?"En pause":"Session virtuelle";
+
+ $("stateB").textContent=
+  paused?"En pause":"Session virtuelle";
+
+ $("wave").classList.toggle(
+  "active",!paused
+ );
+
+ $("hold").textContent=
+  paused?"▶ REPRENDRE":"⏸ PAUSE";
+
+ log(paused?"Simulation en pause":"Simulation reprise");
+
+}
+
+function stopSimulation(writeLog=true){
+
+ const wasActive=state!=="idle";
+
+ clearInterval(timer);
+
+ timer=null;
+ state="idle";
+
+ $("phoneB").classList.remove("ringing");
+ $("wave").classList.remove("active");
+
+ $("stateA").textContent="Disponible";
+ $("stateB").textContent="Disponible";
+
+ $("displayB").textContent="---";
+
+ $("start").disabled=false;
+ $("answer").disabled=true;
+ $("hold").disabled=true;
+ $("stop").disabled=true;
+
+ $("hold").textContent="⏸ PAUSE";
+
+ if(writeLog && wasActive){
+  log("Simulation terminée");
+ }
+
+}
+
+function updateTests(){
+
+ const total=document.querySelectorAll(
+  ".test:checked"
+ ).length;
+
+ $("testScore").textContent=
+  total+" / 4 tests validés";
+
+ if(total===4){
+
+  $("testScore").textContent=
+   "🏆 4 / 4 — DIAGNOSTIC TERMINÉ";
+
+ }
+
+}
+
+function resetTests(){
+
+ document.querySelectorAll(".test")
+ .forEach(input=>input.checked=false);
+
+ updateTests();
+
+ log("Diagnostic manuel réinitialisé");
+
+}
+
+function clearJournal(){
+
+ $("journal").textContent="";
+
+}
+
+window.addEventListener("pagehide",()=>{
+ stopSimulation(false);
+});
+
+log("REAL & SIMULATION LAB V15.1");
+log("Système pédagogique initialisé");
+
+</script>
+
+<script src="./navigation.js"></script>
+
+</body>
+</html>
