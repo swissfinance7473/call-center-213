@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CALL CENTER 213 - Haki Voice Lab</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:18px;
+ background:#080d19;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+.container{
+ max-width:750px;
+ margin:auto;
+ text-align:center;
+}
+
+h1{
+ color:#ffd05c;
+ font-size:27px;
+}
+
+.subtitle{
+ color:#9eafca;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+.dragon{
+ font-size:75px;
+ filter:drop-shadow(0 0 20px #ffd05c);
+ animation:dragonFloat 3s infinite;
+ transition:transform .1s;
+}
+
+@keyframes dragonFloat{
+ 50%{translate:0 -10px}
+}
+
+.card{
+ padding:20px;
+ margin:18px 0;
+ background:#141c30;
+ border:1px solid #bc83ff;
+ border-radius:22px;
+}
+
+canvas{
+ width:100%;
+ height:150px;
+ background:#050b15;
+ border-radius:15px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ margin:18px 0;
+}
+
+.stat{
+ background:#0b1424;
+ border-radius:15px;
+ padding:15px;
+}
+
+.value{
+ font-size:24px;
+ color:#41ffaa;
+ font-weight:bold;
+ margin:10px 0;
+}
+
+button{
+ width:100%;
+ padding:16px;
+ margin:6px 0;
+ border:1px solid #536078;
+ border-radius:14px;
+ background:#24334c;
+ color:white;
+ font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
+}
+
+.green{background:#126c50}
+.red{background:#802d40}
+.gold{background:#846126}
+
+button:disabled{opacity:.4}
+
+.meter{
+ height:14px;
+ background:#080e1b;
+ border-radius:20px;
+ overflow:hidden;
+ margin:18px 0;
+}
+
+#energy{
+ width:0%;
+ height:100%;
+ background:linear-gradient(
+ 90deg,#41ffaa,#37e6ff,#bc83ff,#ffd05c
+ );
+ box-shadow:0 0 18px #41ffaa;
+ transition:width .08s;
+}
+
+input[type=range]{
+ width:100%;
+ accent-color:#ffd05c;
+}
+
+#status{
+ color:#41ffaa;
+ font-size:13px;
+ margin:18px 0;
+}
+
+a{color:#67a3ff}
+
+footer{
+ color:#8498b5;
+ font-size:11px;
+ line-height:2;
+ padding:25px 0;
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="subtitle">
+ ● HAKI AUDIO SYSTEM V13.0
+</div>
+
+<div class="dragon" id="dragon">🐉🎧</div>
+
+<h1>🇩🇿 CALL CENTER 213</h1>
+
+<div class="subtitle">
+ GRAND LINE VOICE LAB
+</div>
+
+<p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧 🇩🇪 🇺🇸</p>
+
+<section class="card">
+
+<h2>⚡ HAKI VOICE ANALYZER</h2>
+
+<div id="status">
+ ● MICROPHONE INACTIF
+</div>
+
+<canvas id="wave"
+ width="640" height="180"></canvas>
+
+<div class="meter">
+ <div id="energy"></div>
+</div>
+
+<div class="grid">
+
+ <div class="stat">
+  <div class="subtitle">NIVEAU AUDIO</div>
+  <div class="value" id="db">--</div>
+  <small>dBFS</small>
+ </div>
+
+ <div class="stat">
+  <div class="subtitle">ACTIVITÉ</div>
+  <div class="value" id="activity">OFF</div>
+ </div>
+
+ <div class="stat">
+  <div class="subtitle">ÉCHANTILLONNAGE</div>
+  <div class="value" id="rate">--</div>
+ </div>
+
+ <div class="stat">
+  <div class="subtitle">DÉLAI AUDIO ESTIMÉ</div>
+  <div class="value" id="latency">--</div>
+ </div>
+
+</div>
+
+<button class="green" id="start"
+ onclick="startMic()">
+ 🎙️ ACTIVER LE MICROPHONE
+</button>
+
+<button class="gold" id="mute"
+ onclick="toggleMute()" disabled>
+ 🔇 COUPER LE MICRO
+</button>
+
+<button class="red" id="stop"
+ onclick="stopMic()" disabled>
+ ■ ARRÊTER LE TEST
+</button>
+
+</section>
+
+<section class="card">
+
+<h2>🎧 Retour audio local</h2>
+
+<p>
+ Utilise uniquement un casque ou des écouteurs
+ pour éviter le larsen.
+</p>
+
+<button id="monitor"
+ onclick="toggleMonitor()" disabled>
+ 🔊 ACTIVER LE RETOUR AUDIO
+</button>
+
+<p>Volume du retour : <span id="vol">10%</span></p>
+
+<input id="volume" type="range"
+ min="0" max="30" value="10">
+
+</section>
+
+<section class="card">
+
+<h2>🎵 DEVIL MUSIC STUDIO</h2>
+
+<p>
+ Écoute les musiques originales disponibles
+ dans notre studio audio.
+</p>
+
+<a href="./audio.html">
+ 🎵 OUVRIR AUDIO STUDIO
+</a>
+
+</section>
+
+<section class="card">
+
+<h2>🔐 Confidentialité</h2>
+
+<p>
+ Analyse sonore locale uniquement.
+ Aucun enregistrement.
+ Aucun appel téléphonique.
+ Aucune transmission externe.
+</p>
+
+</section>
+
+<footer>
+ 🇩🇿 CALL CENTER 213<br>
+ HAKI VOICE LAB V13.0<br>
+ 🐉 GRAND LINE AUDIO TECHNOLOGY
+</footer>
+
+</div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+let ctx=null;
+let stream=null;
+let source=null;
+let analyser=null;
+let gain=null;
+let frame=null;
+let muted=false;
+let monitoring=false;
+let generation=0;
+
+const canvas=$("wave");
+const pen=canvas.getContext("2d");
+
+function clearWave(){
+
+ pen.fillStyle="#050b15";
+
+ pen.fillRect(
+  0,0,canvas.width,canvas.height
+ );
+
+}
+
+async function startMic(){
+
+ if(stream)return;
+
+ const request=++generation;
+
+ $("start").disabled=true;
+ $("stop").disabled=false;
+
+ try{
+
+  $("status").textContent=
+   "Autorisation en cours...";
+
+  const input=
+   await navigator.mediaDevices.getUserMedia({
+    audio:true,
+    video:false
+   });
+
+  if(request!==generation){
+
+   input.getTracks().forEach(t=>t.stop());
+   return;
+
+  }
+
+  stream=input;
+
+  const Audio=
+   window.AudioContext ||
+   window.webkitAudioContext;
+
+  ctx=new Audio();
+
+  await ctx.resume();
+
+  if(request!==generation)return;
+
+  analyser=ctx.createAnalyser();
+  analyser.fftSize=2048;
+
+  source=ctx.createMediaStreamSource(stream);
+
+  gain=ctx.createGain();
+  gain.gain.value=0;
+
+  source.connect(analyser);
+  source.connect(gain);
+  gain.connect(ctx.destination);
+
+  $("status").textContent=
+   "● MICROPHONE ACTIF";
+
+  $("rate").textContent=
+   (ctx.sampleRate/1000).toFixed(1)+" kHz";
+
+  $("latency").textContent=
+   typeof ctx.baseLatency==="number"
+   ?Math.round(ctx.baseLatency*1000)+" ms"
+   :"N/D";
+
+  $("mute").disabled=false;
+  $("monitor").disabled=false;
+
+  visualise();
+
+ }catch(e){
+
+  if(request!==generation)return;
+
+  stopMic();
+
+  $("status").textContent=
+   "Microphone indisponible : "+e.message;
+
+ }
+
+}
+
+function visualise(){
+
+ if(!analyser)return;
+
+ const data=new Float32Array(analyser.fftSize);
+
+ analyser.getFloatTimeDomainData(data);
+
+ let sum=0;
+
+ clearWave();
+
+ pen.beginPath();
+
+ pen.strokeStyle="#41ffaa";
+ pen.lineWidth=2;
+
+ for(let i=0;i<data.length;i++){
+
+  const x=i*canvas.width/(data.length-1);
+
+  const y=canvas.height/2+
+   data[i]*canvas.height/2;
+
+  sum+=data[i]*data[i];
+
+  if(i===0)pen.moveTo(x,y);
+  else pen.lineTo(x,y);
+
+ }
+
+ pen.stroke();
+
+ const rms=Math.sqrt(sum/data.length);
+
+ const db=Math.max(
+  -100,
+  20*Math.log10(Math.max(rms,0.00001))
+ );
+
+ const power=Math.max(
+  0,Math.min(100,(db+60)/60*100)
+ );
+
+ $("db").textContent=
+  muted?"OFF":db.toFixed(1);
+
+ $("activity").textContent=
+  muted?"OFF":rms>.025?"ACTIVE":"CALME";
+
+ $("energy").style.width=
+  muted?"0%":power+"%";
+
+ const dragon=$("dragon");
+
+ if(!matchMedia(
+  "(prefers-reduced-motion: reduce)"
+ ).matches){
+
+  dragon.style.transform=
+   "scale("+(1+(muted?0:power)/400)+")";
+
+ }
+
+ frame=requestAnimationFrame(visualise);
+
+}
+
+function toggleMute(){
+
+ if(!stream)return;
+
+ muted=!muted;
+
+ stream.getAudioTracks().forEach(
+  track=>track.enabled=!muted
+ );
+
+ $("status").textContent=
+  muted?"● MICRO COUPÉ":"● MICROPHONE ACTIF";
+
+ $("mute").textContent=
+  muted?"🎙️ RÉACTIVER LE MICRO":"🔇 COUPER LE MICRO";
+
+}
+
+function toggleMonitor(){
+
+ if(!gain)return;
+
+ if(!monitoring){
+
+  if(!confirm(
+   "Utilises-tu un casque ou des écouteurs ?"
+  ))return;
+
+ }
+
+ monitoring=!monitoring;
+
+ gain.gain.setTargetAtTime(
+  monitoring?Number($("volume").value)/100:0,
+  ctx.currentTime,
+  .02
+ );
+
+ $("monitor").textContent=
+  monitoring
+  ?"🔇 DÉSACTIVER LE RETOUR AUDIO"
+  :"🔊 ACTIVER LE RETOUR AUDIO";
+
+}
+
+$("volume").oninput=function(){
+
+ $("vol").textContent=this.value+"%";
+
+ if(gain&&monitoring){
+
+  gain.gain.setTargetAtTime(
+   Number(this.value)/100,
+   ctx.currentTime,
+   .02
+  );
+
+ }
+
+};
+
+function stopMic(){
+
+ generation++;
+
+ cancelAnimationFrame(frame);
+
+ if(gain)gain.disconnect();
+ if(source)source.disconnect();
+
+ if(stream){
+
+  stream.getTracks().forEach(t=>t.stop());
+
+ }
+
+ if(ctx&&ctx.state!=="closed"){
+  ctx.close().catch(()=>{});
+ }
+
+ ctx=null;
+ stream=null;
+ source=null;
+ analyser=null;
+ gain=null;
+
+ muted=false;
+ monitoring=false;
+
+ $("status").textContent=
+  "● MICROPHONE INACTIF";
+
+ $("db").textContent="--";
+ $("activity").textContent="OFF";
+ $("rate").textContent="--";
+ $("latency").textContent="--";
+ $("energy").style.width="0%";
+
+ $("dragon").style.transform="scale(1)";
+
+ $("start").disabled=false;
+ $("stop").disabled=true;
+ $("mute").disabled=true;
+ $("monitor").disabled=true;
+
+ $("mute").textContent="🔇 COUPER LE MICRO";
+
+ $("monitor").textContent=
+  "🔊 ACTIVER LE RETOUR AUDIO";
+
+ clearWave();
+
+}
+
+window.addEventListener("pagehide",stopMic);
+
+clearWave();
+
+</script>
+
+<script src="./navigation.js"></script>
+
+</body>
+</html>
