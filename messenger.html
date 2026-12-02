@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Grand Line Messenger V18</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080d19;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+.container{
+ max-width:750px;
+ margin:auto;
+ padding:15px;
+}
+
+.header{
+ text-align:center;
+ padding:15px;
+}
+
+.dragon{
+ font-size:65px;
+ animation:float 3s infinite;
+ filter:drop-shadow(0 0 18px gold);
+}
+
+@keyframes float{
+ 50%{transform:translateY(-8px)}
+}
+
+h1{
+ color:#ffd05c;
+ font-size:25px;
+ text-shadow:0 0 16px #ffd05c70;
+}
+
+.subtitle{
+ font-size:11px;
+ color:#aabbd0;
+ letter-spacing:2px;
+}
+
+.panel{
+ background:#141c30;
+ border:1px solid #bc83ff;
+ border-radius:22px;
+ overflow:hidden;
+ box-shadow:0 0 18px #bc83ff40;
+}
+
+.profile{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:17px;
+ background:#202b42;
+}
+
+.avatar{
+ font-size:35px;
+ background:#10182b;
+ border-radius:50%;
+ padding:10px;
+}
+
+.status{
+ color:#41ffaa;
+ font-size:12px;
+}
+
+.actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ padding:10px;
+}
+
+button,a{
+ background:#24334c;
+ color:white;
+ border:1px solid #536078;
+ border-radius:12px;
+ padding:14px;
+ font-size:13px;
+ font-weight:bold;
+ text-decoration:none;
+ text-align:center;
+ cursor:pointer;
+}
+
+.green{
+ background:#126c50;
+ border-color:#41ffaa;
+}
+
+.chat{
+ height:360px;
+ overflow-y:auto;
+ padding:15px;
+ background:#080e1b;
+ display:flex;
+ flex-direction:column;
+ gap:15px;
+}
+
+.message{
+ max-width:85%;
+ padding:13px;
+ border-radius:16px;
+ background:#24334c;
+ align-self:flex-start;
+ overflow-wrap:anywhere;
+ white-space:pre-wrap;
+ line-height:1.5;
+}
+
+.mine{
+ background:#155548;
+ align-self:flex-end;
+}
+
+.time{
+ font-size:10px;
+ color:#b5d5cd;
+ text-align:right;
+ margin-top:5px;
+}
+
+.composer{
+ display:flex;
+ gap:8px;
+ padding:12px;
+}
+
+input{
+ min-width:0;
+ flex:1;
+ padding:14px;
+ background:#080e1b;
+ border:1px solid #536078;
+ border-radius:15px;
+ color:white;
+ font-size:16px;
+}
+
+.notice{
+ padding:12px;
+ text-align:center;
+ font-size:11px;
+ color:#aabbd0;
+}
+
+.menu{
+ display:grid;
+ gap:10px;
+ margin-top:20px;
+}
+
+footer{
+ text-align:center;
+ color:#8498b5;
+ font-size:11px;
+ padding:25px 0;
+ line-height:2;
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+
+<div class="dragon">🐉</div>
+
+<h1>🇩🇿 CALL CENTER 213</h1>
+
+<div class="subtitle">
+ GRAND LINE MESSENGER V18.0
+</div>
+
+<p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧</p>
+
+</header>
+
+<section class="panel">
+
+<div class="profile">
+
+ <div class="avatar">🐉</div>
+
+ <div>
+  <strong>GRAND LINE SYSTEM</strong>
+  <p class="status">
+   ● SESSION LOCALE
+  </p>
+ </div>
+
+</div>
+
+<div class="actions">
+
+ <a href="./webrtc.html" class="green">
+  📞 AUDIO WEBRTC
+ </a>
+
+ <button id="clear">
+  🧹 EFFACER
+ </button>
+
+</div>
+
+<div class="notice">
+ 🔐 Messages locaux de démonstration
+</div>
+
+<div class="chat" id="chat"></div>
+
+<form class="composer" id="form">
+
+ <input id="message"
+ placeholder="Écris ton message..."
+ autocomplete="off"
+ maxlength="1000">
+
+ <button class="green" type="submit">
+  ➤
+ </button>
+
+</form>
+
+<div class="notice">
+ Aucun message transmis sur Internet.
+</div>
+
+</section>
+
+<div class="menu">
+
+<a href="./lab.html">
+ ⚡ CONTROL CENTER
+</a>
+
+<a href="./simulation.html">
+ 🧪 SIMULATION LAB
+</a>
+
+<a href="./home.html">
+ 🏴‍☠️ QUARTIER GÉNÉRAL
+</a>
+
+</div>
+
+<footer>
+ 🇩🇿 CALL CENTER 213<br>
+ GRAND LINE MESSENGER V18.0<br>
+ 🐉 EXPLORE · LEARN · MASTER
+</footer>
+
+</div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const key="cc213-messenger-v18";
+
+let messages=[];
+
+try{
+
+ const saved=JSON.parse(
+  localStorage.getItem(key)||"[]"
+ );
+
+ if(Array.isArray(saved)){
+  messages=saved.filter(
+   m=>m&&typeof m.text==="string"
+  ).slice(-100);
+ }
+
+}catch(e){}
+
+function save(){
+
+ try{
+  localStorage.setItem(
+   key,JSON.stringify(messages)
+  );
+ }catch(e){}
+
+}
+
+function bubble(text,mine,time){
+
+ const div=document.createElement("div");
+
+ div.className=
+  mine?"message mine":"message";
+
+ const content=document.createElement("div");
+
+ content.textContent=text;
+
+ div.appendChild(content);
+
+ const info=document.createElement("div");
+
+ info.className="time";
+
+ info.textContent=
+  time+(mine?" ✓ Local":"");
+
+ div.appendChild(info);
+
+ $("chat").appendChild(div);
+
+}
+
+function render(){
+
+ $("chat").textContent="";
+
+ bubble(
+  "🐉 Bienvenue dans Grand Line Messenger !",
+  false,
+  "SYSTEM"
+ );
+
+ messages.forEach(m=>{
+  bubble(m.text,true,m.time);
+ });
+
+ $("chat").scrollTop=
+  $("chat").scrollHeight;
+
+}
+
+$("form").addEventListener("submit",event=>{
+
+ event.preventDefault();
+
+ const text=$("message").value.trim();
+
+ if(!text)return;
+
+ messages.push({
+
+  text:text,
+
+  time:new Date().toLocaleTimeString(
+   "fr-FR",
+   {hour:"2-digit",minute:"2-digit"}
+  )
+
+ });
+
+ messages=messages.slice(-100);
+
+ save();
+
+ render();
+
+ $("message").value="";
+
+});
+
+$("clear").onclick=()=>{
+
+ if(!confirm("Effacer les messages locaux ?")){
+  return;
+ }
+
+ messages=[];
+
+ save();
+
+ render();
+
+};
+
+render();
+
+</script>
+
+<script src="./navigation.js"></script>
+
+</body>
+</html>
