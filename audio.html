@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CALL CENTER 213 - Audio Studio</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:20px;
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  background:radial-gradient(circle at top right,#18334c,#080d17 65%);
+  color:white;
+}
+
+.container{
+  max-width:750px;
+  margin:auto;
+}
+
+header{
+  padding:20px 0;
+}
+
+h1{
+  font-size:26px;
+  margin:0 0 10px;
+}
+
+h2{
+  font-size:19px;
+}
+
+.subtitle{
+  color:#90a4bf;
+  font-size:13px;
+}
+
+.card{
+  background:#101a29;
+  border:1px solid #26384e;
+  border-radius:22px;
+  padding:20px;
+  margin:18px 0;
+  box-shadow:0 12px 30px #0005;
+}
+
+.status{
+  color:#35dc95;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+button,select{
+  width:100%;
+  border:1px solid #314763;
+  border-radius:12px;
+  padding:15px;
+  margin:6px 0;
+  background:#192b42;
+  color:white;
+  font-size:15px;
+}
+
+.green{
+  background:#117c56;
+}
+
+.red{
+  background:#802d40;
+}
+
+input[type=range]{
+  width:100%;
+  accent-color:#35dc95;
+}
+
+canvas{
+  width:100%;
+  height:120px;
+  background:#080f1c;
+  border-radius:12px;
+}
+
+.level{
+  font-size:32px;
+  font-weight:bold;
+  color:#35dc95;
+  margin:12px 0;
+}
+
+a{
+  color:#67a3ff;
+  text-decoration:none;
+}
+
+footer{
+  text-align:center;
+  color:#8295af;
+  font-size:12px;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="status">● AUDIO LAB • V3.0</div>
+  <h1>🇩🇿 CALL CENTER 213</h1>
+  <p class="subtitle">INTERNATIONAL AUDIO STUDIO</p>
+  <p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧 🇩🇪 🇺🇸</p>
+  <a href="./index.html">← Tableau de bord</a>
+</header>
+
+<section class="card">
+  <div class="status">MUSIC STUDIO</div>
+  <h2>🎵 Musiques d'attente</h2>
+
+  <select id="style">
+    <option value="piano">🎹 Elegant Piano</option>
+    <option value="lounge">🎷 Smooth Lounge</option>
+    <option value="chill">🎧 Modern Chill</option>
+  </select>
+
+  <button class="green" id="play">
+    ▶ Écouter la musique
+  </button>
+
+  <button class="red" id="stop">
+    ■ Arrêter la musique
+  </button>
+
+  <p>Volume : <span id="volumeText">30%</span></p>
+
+  <input id="volume" type="range"
+    min="0" max="100" value="30">
+
+  <p id="musicStatus" class="subtitle">
+    ● Lecteur arrêté
+  </p>
+</section>
+
+<section class="card">
+  <div class="status">MICROPHONE LAB</div>
+  <h2>🎙️ Diagnostic audio</h2>
+
+  <canvas id="wave" width="600" height="180"></canvas>
+
+  <div class="level" id="level">— dBFS</div>
+
+  <p id="micStatus" class="subtitle">
+    Microphone désactivé
+  </p>
+
+  <button class="green" id="micOn">
+    Activer le microphone
+  </button>
+
+  <button class="red" id="micOff">
+    Désactiver le microphone
+  </button>
+</section>
+
+<footer>
+  CALL CENTER 213 © 2026<br>
+  Laboratoire audio local • Sans transmission
+</footer>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let ctx;
+let master;
+let timer = null;
+let step = 0;
+let voices = new Set();
+
+let stream = null;
+let analyser = null;
+let source = null;
+let animation = null;
+
+async function audioContext(){
+  if(!ctx || ctx.state === "closed"){
+    const Audio = window.AudioContext ||
+                  window.webkitAudioContext;
+    ctx = new Audio();
+    master = ctx.createGain();
+    master.gain.value = Number($("volume").value)/100;
+    master.connect(ctx.destination);
+  }
+
+  if(ctx.state !== "running"){
+    await ctx.resume();
+  }
+
+  return ctx;
+}
+
+function frequency(midi){
+  return 440 * Math.pow(2,(midi-69)/12);
+}
+
+const songs = {
+  piano:{
+    type:"triangle",
+    speed:480,
+    notes:[60,64,67,72,69,67,64,62,
+           57,60,64,69,67,64,62,55]
+  },
+  lounge:{
+    type:"sine",
+    speed:380,
+    notes:[60,63,67,70,69,67,65,63,
+           58,62,65,69,67,65,62,58]
+  },
+  chill:{
+    type:"sine",
+    speed:320,
+    notes:[57,64,69,72,69,64,60,64,
+           53,60,65,69,67,65,60,57]
+  }
+};
+
+function playNote(midi,type,duration,volume){
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const now = ctx.currentTime;
+
+  osc.type = type;
+  osc.frequency.value = frequency(midi);
+
+  gain.gain.setValueAtTime(0.001,now);
+  gain.gain.exponentialRampToValueAtTime(
+    volume,now+0.035
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,now+duration
+  );
+
+  osc.connect(gain);
+  gain.connect(master);
+
+  voices.add(osc);
+
+  osc.onended = ()=>{
+    voices.delete(osc);
+    osc.disconnect();
+    gain.disconnect();
+  };
+
+  osc.start(now);
+  osc.stop(now+duration+0.02);
+}
+
+function nextNote(){
+  const song = songs[$("style").value];
+  const note = song.notes[step%song.notes.length];
+
+  playNote(note,song.type,0.65,0.13);
+
+  if(step%4===0){
+    playNote(note-12,"sine",1.3,0.08);
+  }
+
+  step++;
+}
+
+async function startMusic(){
+  stopMusic();
+
+  try{
+    await audioContext();
+
+    if(timer !== null)return;
+
+    step = 0;
+    nextNote();
+
+    timer = setInterval(
+      nextNote,
+      songs[$("style").value].speed
+    );
+
+    $("musicStatus").textContent =
+      "● Lecture en cours • Boucle active";
+
+  }catch(e){
+    $("musicStatus").textContent =
+      "Audio indisponible : "+e.message;
+  }
+}
+
+function stopMusic(){
+  clearInterval(timer);
+  timer = null;
+
+  voices.forEach(osc=>{
+    try{osc.stop()}catch(e){}
+  });
+
+  voices.clear();
+
+  $("musicStatus").textContent =
+    "● Lecteur arrêté";
+}
+
+$("volume").oninput = function(){
+  $("volumeText").textContent = this.value+"%";
+
+  if(master){
+    master.gain.setTargetAtTime(
+      Number(this.value)/100,
+      ctx.currentTime,
+      0.02
+    );
+  }
+};
+
+$("style").onchange = ()=>{
+  if(timer !== null)startMusic();
+};
+
+const canvas = $("wave");
+const draw = canvas.getContext("2d");
+
+function clearWave(){
+  draw.fillStyle = "#080f1c";
+  draw.fillRect(0,0,canvas.width,canvas.height);
+}
+
+function visualise(){
+  if(!analyser)return;
+
+  const data = new Float32Array(analyser.fftSize);
+  analyser.getFloatTimeDomainData(data);
+
+  let sum = 0;
+
+  for(const sample of data){
+    sum += sample*sample;
+  }
+
+  const rms = Math.sqrt(sum/data.length);
+  const db = Math.max(-100,
+    20*Math.log10(Math.max(rms,0.00001))
+  );
+
+  $("level").textContent =
+    db.toFixed(1)+" dBFS";
+
+  clearWave();
+
+  draw.beginPath();
+  draw.strokeStyle = "#35dc95";
+  draw.lineWidth = 3;
+
+  for(let i=0;i<data.length;i++){
+    const x = i*canvas.width/(data.length-1);
+    const y = canvas.height/2 +
+              data[i]*canvas.height/2;
+
+    if(i===0)draw.moveTo(x,y);
+    else draw.lineTo(x,y);
+  }
+
+  draw.stroke();
+  animation = requestAnimationFrame(visualise);
+}
+
+async function startMic(){
+  if(stream)return;
+
+  $("micOn").disabled = true;
+
+  try{
+    await audioContext();
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio:true,
+      video:false
+    });
+
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 1024;
+
+    source = ctx.createMediaStreamSource(stream);
+    source.connect(analyser);
+
+    $("micStatus").textContent =
+      "● Microphone actif • Analyse locale";
+
+    visualise();
+
+  }catch(e){
+    stopMic();
+    $("micStatus").textContent =
+      "Microphone indisponible : "+e.message;
+  }finally{
+    $("micOn").disabled = false;
+  }
+}
+
+function stopMic(){
+  if(animation !== null){
+    cancelAnimationFrame(animation);
+  }
+
+  if(source)source.disconnect();
+
+  if(stream){
+    stream.getTracks().forEach(t=>t.stop());
+  }
+
+  stream = null;
+  source = null;
+  analyser = null;
+  animation = null;
+
+  clearWave();
+
+  $("level").textContent = "— dBFS";
+  $("micStatus").textContent =
+    "Microphone désactivé";
+}
+
+$("play").onclick = startMusic;
+$("stop").onclick = stopMusic;
+$("micOn").onclick = startMic;
+$("micOff").onclick = stopMic;
+
+window.addEventListener("pagehide",()=>{
+  stopMusic();
+  stopMic();
+});
+
+clearWave();
+</script>
+
+</body>
+</html>
