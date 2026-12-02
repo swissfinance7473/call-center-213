@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CALL CENTER 213 - Grand Line</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --gold:#ffd05c;
+ --red:#ff6659;
+ --blue:#37c9ef;
+ --green:#41dca2;
+ --purple:#bb83ff;
+}
+
+body{
+ margin:0;
+ color:white;
+ font-family:-apple-system,Arial,sans-serif;
+ background:
+ radial-gradient(circle at top,#23496d,#080e1b 65%);
+ min-height:100vh;
+}
+
+.container{
+ max-width:1000px;
+ margin:auto;
+ padding:18px;
+}
+
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:15px 0;
+ font-size:10px;
+ letter-spacing:2px;
+ font-weight:bold;
+}
+
+.online{color:var(--green)}
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ padding:30px 12px 50px;
+ border:3px solid var(--gold);
+ border-radius:24px;
+ background:
+ repeating-conic-gradient(
+ from 0deg at 50% 40%,
+ #ffffff10 0deg 8deg,
+ transparent 8deg 20deg),
+ linear-gradient(160deg,#238bc9,#172640);
+ box-shadow:0 10px 0 #0008;
+}
+
+.sun{
+ position:absolute;
+ width:200px;
+ height:200px;
+ border-radius:50%;
+ background:#ffd05c;
+ opacity:.24;
+ left:50%;
+ top:15px;
+ transform:translateX(-50%);
+}
+
+.pirate{
+ position:relative;
+ font-size:80px;
+ animation:float 3s ease-in-out infinite;
+ filter:drop-shadow(0 8px 8px #0007);
+}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-9px)}
+}
+
+h1{
+ position:relative;
+ font-size:clamp(28px,7vw,52px);
+ font-weight:1000;
+ font-style:italic;
+ color:var(--gold);
+ margin:12px 0;
+ text-shadow:3px 3px #000,
+ -2px -2px #000,4px 5px #b33a28;
+}
+
+.edition{
+ position:relative;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:4px;
+}
+
+.slogan{
+ position:relative;
+ color:#d5e8ff;
+ font-size:12px;
+ margin-top:18px;
+ letter-spacing:2px;
+}
+
+.ocean{
+ position:absolute;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:18px;
+ background:repeating-linear-gradient(
+ 100deg,#35bbe8 0 20px,
+ #167cac 20px 40px);
+ background-size:80px 20px;
+ animation:ocean 3s linear infinite;
+}
+
+@keyframes ocean{
+ to{background-position:80px 0}
+}
+
+.flags{
+ font-size:23px;
+ text-align:center;
+ letter-spacing:3px;
+ padding:24px 0;
+ line-height:2;
+}
+
+.panel{
+ background:#141f31;
+ border:1px solid #354763;
+ border-radius:18px;
+ padding:18px;
+ margin-bottom:22px;
+}
+
+.progress-header{
+ display:flex;
+ justify-content:space-between;
+ font-size:12px;
+ color:var(--gold);
+ font-weight:bold;
+}
+
+.progress{
+ height:9px;
+ margin:14px 0;
+ border-radius:20px;
+ background:#304159;
+ overflow:hidden;
+}
+
+.progress-fill{
+ width:60%;
+ height:100%;
+ background:linear-gradient(90deg,#ff9944,#ffd05c);
+ border-radius:20px;
+ transition:width .5s;
+}
+
+.small{
+ font-size:12px;
+ color:#9cacc4;
+ line-height:1.6;
+}
+
+.section-title{
+ font-size:20px;
+ font-weight:900;
+ font-style:italic;
+ color:var(--gold);
+ margin:24px 0 16px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+
+.module{
+ display:block;
+ position:relative;
+ overflow:hidden;
+ text-decoration:none;
+ color:white;
+ padding:18px 13px;
+ min-height:185px;
+ width:100%;
+ text-align:left;
+ border:2px solid var(--accent);
+ border-radius:17px;
+ background:
+ repeating-linear-gradient(
+ 135deg,transparent 0 15px,
+ #ffffff04 15px 17px),
+ #141f31;
+ box-shadow:4px 5px 0 #0008;
+ transition:transform .2s,box-shadow .2s;
+ cursor:pointer;
+ font-family:inherit;
+}
+
+.module:hover{
+ transform:translateY(-4px);
+ box-shadow:0 0 22px var(--accent);
+}
+
+.module:active{
+ transform:scale(.97);
+}
+
+.number{
+ position:absolute;
+ right:8px;
+ top:0;
+ font-size:55px;
+ font-weight:900;
+ color:#ffffff0b;
+}
+
+.emoji{
+ display:block;
+ font-size:42px;
+ margin-bottom:12px;
+}
+
+.module h2{
+ font-size:16px;
+ color:var(--accent);
+ margin:8px 0;
+ font-weight:900;
+ font-style:italic;
+}
+
+.module p{
+ color:#aabbd0;
+ font-size:12px;
+ line-height:1.6;
+}
+
+.tag{
+ display:inline-block;
+ padding:6px 8px;
+ border-radius:6px;
+ color:var(--accent);
+ background:#ffffff0b;
+ font-size:9px;
+ letter-spacing:1px;
+ font-weight:bold;
+}
+
+.wanted{
+ margin:28px 0;
+ text-align:center;
+ padding:24px 14px;
+ border:5px double #846544;
+ border-radius:5px;
+ background:
+ repeating-linear-gradient(
+ 20deg,transparent 0 20px,
+ #87663b08 20px 22px),
+ #e9d3a4;
+ color:#573b25;
+ box-shadow:5px 7px 0 #0006;
+ transform:rotate(-1deg);
+}
+
+.wanted h2{
+ font-family:Georgia,serif;
+ font-size:43px;
+ letter-spacing:4px;
+ margin:0;
+}
+
+.wanted-icon{
+ font-size:65px;
+ margin:12px;
+}
+
+.reward{
+ font-family:Georgia,serif;
+ font-size:26px;
+ font-weight:bold;
+}
+
+.mission{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:15px 0;
+ border-bottom:1px solid #ffffff10;
+}
+
+.mission:last-child{border:0}
+
+.mission-icon{font-size:25px}
+
+.mission strong{font-size:13px}
+
+dialog{
+ width:calc(100% - 32px);
+ max-width:550px;
+ color:white;
+ background:#131e30;
+ border:2px solid var(--gold);
+ border-radius:22px;
+ padding:22px;
+ box-shadow:0 20px 80px #0009;
+}
+
+dialog::backdrop{
+ background:#000b;
+ backdrop-filter:blur(4px);
+}
+
+dialog h2{color:var(--gold)}
+
+dialog p,dialog li{
+ font-size:14px;
+ line-height:1.8;
+ color:#d6e0ef;
+}
+
+.action{
+ display:block;
+ width:100%;
+ border:0;
+ border-radius:12px;
+ padding:14px;
+ margin-top:12px;
+ background:var(--gold);
+ color:#161616;
+ font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
+}
+
+.answer{
+ background:#233650;
+ border:1px solid #415a7c;
+ color:white;
+}
+
+#quizResult{
+ color:var(--green);
+ min-height:20px;
+}
+
+footer{
+ text-align:center;
+ padding:25px 0;
+ color:#8498b5;
+ font-size:10px;
+ letter-spacing:1px;
+ line-height:2;
+}
+
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="topbar">
+ <span>🏴‍☠️ GRAND LINE SYSTEM</span>
+ <span class="online">● LAB ONLINE</span>
+</div>
+
+<header class="hero">
+ <div class="sun"></div>
+ <div class="pirate">🏴‍☠️</div>
+ <h1>🇩🇿 CALL CENTER 213</h1>
+ <div class="edition">
+  GRAND LINE EDITION
+ </div>
+ <p class="slogan">
+  EXPLORE · LEARN · MASTER
+ </p>
+ <div class="ocean"></div>
+</header>
+
+<div class="flags">
+ 🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧 🇩🇪 🇺🇸
+</div>
+
+<section class="panel">
+ <div class="progress-header">
+  <span>🏆 CREW PROGRESS</span>
+  <span id="rank">LEVEL 03</span>
+ </div>
+ <div class="progress">
+  <div class="progress-fill"
+       id="progressBar"></div>
+ </div>
+ <div class="small" id="progressText">
+  3 modules créés · 5 objectifs
+ </div>
+</section>
+
+<div class="section-title">
+ 🗺️ EXPLORE THE GRAND LINE
+</div>
+
+<div class="grid">
+
+<a class="module"
+style="--accent:#ffd05c"
+href="./index.html">
+ <span class="number">01</span>
+ <span class="emoji">🐉</span>
+ <h2>CAPTAIN'S DECK</h2>
+ <p>Tableau de bord principal du laboratoire.</p>
+ <span class="tag">DASHBOARD</span>
+</a>
+
+<a class="module"
+style="--accent:#bb83ff"
+href="./audio.html">
+ <span class="number">02</span>
+ <span class="emoji">🍇</span>
+ <h2>DEVIL AUDIO</h2>
+ <p>Microphone, ondes sonores et musiques.</p>
+ <span class="tag">AUDIO STUDIO</span>
+</a>
+
+<a class="module"
+style="--accent:#37c9ef"
+href="./network.html">
+ <span class="number">03</span>
+ <span class="emoji">🍍</span>
+ <h2>GRAND LINE</h2>
+ <p>Latence, jitter et simulation de paquets.</p>
+ <span class="tag">NETWORK LAB</span>
+</a>
+
+<button class="module"
+style="--accent:#41dca2"
+onclick="openModal('academy')">
+ <span class="number">04</span>
+ <span class="emoji">🍈</span>
+ <h2>HAKI ACADEMY</h2>
+ <p>Maîtrise le vocabulaire du numérique.</p>
+ <span class="tag">KNOWLEDGE</span>
+</button>
+
+<button class="module"
+style="--accent:#ff6659"
+onclick="openModal('fire')">
+ <span class="number">05</span>
+ <span class="emoji">🔥</span>
+ <h2>FIRE LAB</h2>
+ <p>Relève les défis et teste tes connaissances.</p>
+ <span class="tag">TRAINING</span>
+</button>
+
+<button class="module"
+style="--accent:#e0c495"
+onclick="openModal('logpose')">
+ <span class="number">06</span>
+ <span class="emoji">🧭</span>
+ <h2>LOG POSE</h2>
+ <p>Consulte ta progression et tes missions.</p>
+ <span class="tag">ROADMAP</span>
+</button>
+
+</div>
+
+<div class="wanted">
+ <h2>WANTED</h2>
+ <b>DEAD OR ALIVE</b>
+ <div class="wanted-icon">👑🏴‍☠️</div>
+ <h3>KING OF THE CODE</h3>
+ <div class="reward" id="reward">
+  ฿ 300 000 000
+ </div>
+ <p>GRAND LINE DEVELOPER</p>
+ <small>Récompense virtuelle</small>
+</div>
+
+<div class="section-title">
+ ⚔️ DAILY MISSIONS
+</div>
+
+<section class="panel">
+
+ <div class="mission">
+  <span class="mission-icon">🎙️</span>
+  <div>
+   <strong>Sound Master</strong>
+   <div class="small">
+    Tester le microphone local
+   </div>
+  </div>
+ </div>
+
+ <div class="mission">
+  <span class="mission-icon">⚡</span>
+  <div>
+   <strong>Network Navigator</strong>
+   <div class="small">
+    Comparer les profils réseau simulés
+   </div>
+  </div>
+ </div>
+
+ <div class="mission">
+  <span class="mission-icon">📚</span>
+  <div>
+   <strong>Haki Master</strong>
+   <div class="small">
+    Découvrir le lexique technique
+   </div>
+  </div>
+ </div>
+
+ <div class="mission">
+  <span class="mission-icon">🔥</span>
+  <div>
+   <strong>Fire Challenge</strong>
+   <div class="small">
+    Réussir le quiz technique
+   </div>
+  </div>
+ </div>
+
+</section>
+
+<dialog id="academy">
+
+ <h2>🍈 HAKI ACADEMY</h2>
+ <p>Encyclopédie du laboratoire numérique.</p>
+
+ <p><b>🎙️ Web Audio API</b><br>
+ Permet de générer et d'analyser du son
+ dans le navigateur.</p>
+
+ <p><b>📡 RTP</b><br>
+ Protocole de transport de médias
+ en temps réel.</p>
+
+ <p><b>⚡ Latence</b><br>
+ Délai nécessaire à la transmission
+ des données.</p>
+
+ <p><b>🌊 Jitter</b><br>
+ Variation des délais de transmission.</p>
+
+ <p><b>📦 Packet Loss</b><br>
+ Proportion de paquets perdus.</p>
+
+ <p><b>🔐 HTTPS</b><br>
+ Protection des échanges entre un navigateur
+ et un serveur web.</p>
+
+ <button class="action"
+ onclick="completeMission('academy');
+ closeModal('academy')">
+  ✓ TERMINER LA LECTURE
+ </button>
+
+ <button class="action answer"
+ onclick="closeModal('academy')">
+  FERMER
+ </button>
+</dialog>
+
+<dialog id="fire">
+ <h2>🔥 FIRE CHALLENGE</h2>
+ <p id="question"></p>
+ <div id="answers"></div>
+ <p id="quizResult"></p>
+
+ <button class="action"
+ id="nextQuestion"
+ onclick="nextQuiz()" hidden>
+  QUESTION SUIVANTE →
+ </button>
+
+ <button class="action answer"
+ onclick="closeModal('fire')">
+  FERMER
+ </button>
+</dialog>
+
+<dialog id="logpose">
+ <h2>🧭 LOG POSE</h2>
+
+ <p>✅ Interface principale créée</p>
+ <p>✅ Publication GitHub Pages</p>
+ <p>✅ Modules audio et réseau préparés</p>
+ <p id="academyMission">
+  ⏳ Encyclopédie technique
+ </p>
+ <p id="fireMission">
+  ⏳ Quiz technique
+ </p>
+
+ <p>Les récompenses et niveaux sont fictifs.
+ La progression est conservée localement
+ dans ton navigateur.</p>
+
+ <button class="action"
+ onclick="closeModal('logpose')">
+  RETOUR AU NAVIRE
+ </button>
+</dialog>
+
+<footer>
+ 🇩🇿 CALL CENTER 213 • V5.0<br>
+ GRAND LINE EDITION<br>
+ LABORATOIRE NUMÉRIQUE PÉDAGOGIQUE<br>
+ 🏴‍☠️ THE ADVENTURE CONTINUES
+</footer>
+
+</div>
+
+<script>
+
+let completed = {};
+
+try{
+ completed = JSON.parse(
+  localStorage.getItem("cc213-progress") || "{}"
+ ) || {};
+}catch(e){
+ completed = {};
+}
+
+function openModal(id){
+ if(id === "fire")resetQuiz();
+ document.getElementById(id).showModal();
+}
+
+function closeModal(id){
+ document.getElementById(id).close();
+}
+
+function completeMission(id){
+ completed[id] = true;
+
+ try{
+  localStorage.setItem(
+   "cc213-progress",
+   JSON.stringify(completed)
+  );
+ }catch(e){}
+
+ updateProgress();
+}
+
+function updateProgress(){
+ const total = 3 +
+  Number(!!completed.academy) +
+  Number(!!completed.fire);
+
+ document.getElementById("progressBar")
+ .style.width = total / 5 * 100 + "%";
+
+ document.getElementById("rank")
+ .textContent = "LEVEL 0" + total;
+
+ document.getElementById("progressText")
+ .textContent = total +
+ " / 5 objectifs de progression";
+
+ document.getElementById("reward")
+ .textContent = "฿ " +
+ (total * 100000000).toLocaleString("fr-FR");
+
+ document.getElementById("academyMission")
+ .textContent = (completed.academy?"✅":"⏳") +
+ " Encyclopédie technique";
+
+ document.getElementById("fireMission")
+ .textContent = (completed.fire?"✅":"⏳") +
+ " Quiz technique";
+}
+
+const quiz = [
+ {
+  q:"Que signifie la latence ?",
+  a:["Le volume sonore",
+     "Le délai de transmission",
+     "La taille de l'écran"],
+  correct:1
+ },
+ {
+  q:"Quel protocole protège les échanges web ?",
+  a:["HTTPS","MP3","HTML"],
+  correct:0
+ },
+ {
+  q:"Que représente le jitter ?",
+  a:["La batterie",
+     "Le volume",
+     "La variation du délai"],
+  correct:2
+ },
+ {
+  q:"Que signifie une perte de paquets ?",
+  a:["Des données ne sont pas reçues",
+     "Le son augmente",
+     "Le navigateur change"],
+  correct:0
+ }
+];
+
+let current = 0;
+let points = 0;
+let answered = false;
+
+function resetQuiz(){
+ current = 0;
+ points = 0;
+ renderQuiz();
+}
+
+function renderQuiz(){
+ answered = false;
+
+ document.getElementById("question")
+ .textContent = quiz[current].q;
+
+ document.getElementById("quizResult")
+ .textContent = "";
+
+ document.getElementById("nextQuestion")
+ .hidden = true;
+
+ const answers =
+ document.getElementById("answers");
+
+ answers.replaceChildren();
+
+ quiz[current].a.forEach((text,index)=>{
+  const button = document.createElement("button");
+
+  button.className = "action answer";
+  button.textContent = text;
+
+  button.onclick = ()=>{
+   if(answered)return;
+
+   answered = true;
+
+   if(index === quiz[current].correct){
+    points++;
+    document.getElementById("quizResult")
+    .textContent = "🔥 Bonne réponse !";
+   }else{
+    document.getElementById("quizResult")
+    .textContent = "Réponse correcte : " +
+    quiz[current].a[quiz[current].correct];
+   }
+
+   Array.from(answers.children)
+   .forEach(b=>b.disabled=true);
+
+   document.getElementById("nextQuestion")
+   .hidden = false;
+  };
+
+  answers.appendChild(button);
+ });
+}
+
+function nextQuiz(){
+ current++;
+
+ if(current < quiz.length){
+  renderQuiz();
+  return;
+ }
+
+ document.getElementById("answers")
+ .replaceChildren();
+
+ document.getElementById("nextQuestion")
+ .hidden = true;
+
+ document.getElementById("question")
+ .textContent = "🏆 DÉFI TERMINÉ";
+
+ document.getElementById("quizResult")
+ .textContent = "Score : " + points +
+ " / " + quiz.length;
+
+ if(points === quiz.length){
+  completeMission("fire");
+  document.getElementById("quizResult")
+  .textContent += " — Nouveau niveau débloqué !";
+ }else{
+  document.getElementById("quizResult")
+  .textContent += " — Réessaie pour valider.";
+ }
+}
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
