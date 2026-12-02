@@ -65,7 +65,7 @@
 
       #nakama-nav .nav-label {
         display: block;
-        font-size: 10px;
+        font-size: 8px;
         font-weight: 900;
         margin-top: 6px;
       }
