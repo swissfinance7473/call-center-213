@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CALL CENTER 213 - Command Center</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:18px;
+ color:white;
+ min-height:100vh;
+ font-family:-apple-system,Arial,sans-serif;
+ background:#080d19;
+}
+
+.container{
+ max-width:1100px;
+ margin:auto;
+}
+
+header{
+ text-align:center;
+ padding:25px 10px;
+}
+
+h1{
+ font-size:29px;
+ color:#ffd05c;
+ font-style:italic;
+}
+
+.subtitle{
+ font-size:11px;
+ color:#a0b4d2;
+ letter-spacing:2px;
+}
+
+.online{
+ color:#41ffaa;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+.hero-icon{
+ font-size:65px;
+ animation:dragonFloat 3s infinite;
+ filter:drop-shadow(0 0 18px #ffd05c);
+}
+
+@keyframes dragonFloat{
+ 50%{transform:translateY(-8px)}
+}
+
+.card{
+ padding:18px;
+ margin:18px 0;
+ border:1px solid #8261bc;
+ border-radius:20px;
+ background:#121a2e;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+.stat{
+ padding:15px;
+ background:#10182b;
+ border-radius:15px;
+ border:1px solid #ffffff20;
+}
+
+.value{
+ font-size:30px;
+ color:#41ffaa;
+ font-weight:900;
+ margin:8px 0;
+}
+
+.agent{
+ position:relative;
+ overflow:hidden;
+ border:1px solid var(--aura);
+ border-radius:18px;
+ background:linear-gradient(145deg,#202640,#0a1020);
+ padding:16px 10px;
+ text-align:center;
+ box-shadow:0 0 15px #0005;
+}
+
+.avatar{
+ font-size:42px;
+ filter:drop-shadow(0 0 12px var(--aura));
+ animation:dragonFloat 3s infinite;
+}
+
+.agent h3{
+ color:var(--aura);
+ font-size:15px;
+ margin:12px 0 5px;
+}
+
+.status{
+ font-size:11px;
+ color:#41ffaa;
+ margin:10px 0;
+}
+
+.clock{
+ font-family:monospace;
+ font-size:23px;
+ margin:12px 0;
+}
+
+.agent::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:linear-gradient(
+ 110deg,transparent 30%,
+ #ffffff22 50%,transparent 70%
+ );
+ animation:agentShine 5s infinite;
+}
+
+@keyframes agentShine{
+ 0%,20%{transform:translateX(-150%)}
+ 80%,100%{transform:translateX(150%)}
+}
+
+button{
+ width:100%;
+ padding:12px 5px;
+ margin:5px 0;
+ border:1px solid #ffffff20;
+ border-radius:12px;
+ background:#24334c;
+ color:white;
+ font-size:11px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.start{
+ background:#126c50;
+ color:#a0ffd4;
+}
+
+.hold{
+ background:#68491d;
+ color:#ffe09a;
+}
+
+.stop{
+ background:#622638;
+ color:#ffb1ba;
+}
+
+button:disabled{
+ opacity:.3;
+ cursor:default;
+}
+
+.wave{
+ height:30px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:4px;
+}
+
+.wave span{
+ width:4px;
+ height:5px;
+ border-radius:8px;
+ background:var(--aura);
+}
+
+.agent.active .wave span{
+ animation:signalWave .9s infinite;
+ box-shadow:0 0 7px var(--aura);
+}
+
+.wave span:nth-child(2n){
+ animation-delay:-.3s!important;
+}
+
+.wave span:nth-child(3n){
+ animation-delay:-.6s!important;
+}
+
+@keyframes signalWave{
+ 50%{height:27px}
+}
+
+#journal{
+ height:210px;
+ overflow:auto;
+ padding:14px;
+ font-size:11px;
+ font-family:monospace;
+ line-height:1.9;
+ background:#050b15;
+ border-radius:12px;
+ color:#41ffaa;
+}
+
+a{
+ color:#67a3ff;
+ text-decoration:none;
+}
+
+footer{
+ text-align:center;
+ padding:30px 0;
+ color:#8498b5;
+ font-size:11px;
+ line-height:2;
+}
+
+@media(min-width:750px){
+ .agents-grid{
+  grid-template-columns:repeat(4,1fr);
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+ }
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="online">
+  ● LOCAL SIMULATION SYSTEM
+ </div>
+
+ <div class="hero-icon">🐉🎧</div>
+
+ <h1>🇩🇿 CALL CENTER 213</h1>
+
+ <div class="subtitle">
+  GRAND LINE COMMAND CENTER V9.0
+ </div>
+
+ <p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧 🇩🇪 🇺🇸</p>
+
+ <a href="./home.html">
+  🏴‍☠️ Retour au quartier général
+ </a>
+</header>
+
+<section class="card">
+ <h2>📊 Centre de supervision virtuel</h2>
+
+ <p class="subtitle">
+  DONNÉES FICTIVES · FORMATION
+ </p>
+
+ <div class="grid">
+
+  <div class="stat">
+   <div class="subtitle">AGENTS VIRTUELS</div>
+   <div class="value">08</div>
+  </div>
+
+  <div class="stat">
+   <div class="subtitle">SESSIONS ACTIVES</div>
+   <div class="value" id="activeCount">0</div>
+  </div>
+
+  <div class="stat">
+   <div class="subtitle">EN ATTENTE</div>
+   <div class="value" id="holdCount">0</div>
+  </div>
+
+  <div class="stat">
+   <div class="subtitle">EXERCICES TERMINÉS</div>
+   <div class="value" id="completedCount">0</div>
+  </div>
+
+  <div class="stat">
+   <div class="subtitle">DISPONIBLES</div>
+   <div class="value" id="availableCount">8</div>
+  </div>
+
+  <div class="stat">
+   <div class="subtitle">EXPÉRIENCE XP</div>
+   <div class="value" id="xp">0</div>
+  </div>
+
+ </div>
+</section>
+
+<section class="card">
+ <h2>🎧 GRAND LINE CREW</h2>
+
+ <p class="subtitle">
+  PLATEAU VIRTUEL D'ENTRAÎNEMENT
+ </p>
+
+ <div class="grid agents-grid" id="agents"></div>
+</section>
+
+<section class="card">
+ <h2>🏆 Niveau de formation</h2>
+
+ <div class="value" id="rank">
+  ROOKIE
+ </div>
+
+ <p id="rankText">
+  Termine des exercices pour progresser.
+ </p>
+</section>
+
+<section class="card">
+ <h2>🖥️ Journal des simulations</h2>
+
+ <div id="journal"></div>
+
+ <button onclick="clearJournal()">
+  🧹 Effacer le journal
+ </button>
+
+ <button onclick="resetLab()">
+  ↻ Réinitialiser le laboratoire
+ </button>
+</section>
+
+<section class="card">
+ <h2>🔒 Mode pédagogique</h2>
+
+ <p>
+  Les agents et sessions sont entièrement fictifs.
+  Aucun appel réel, aucune transmission téléphonique
+  et aucune donnée personnelle.
+ </p>
+</section>
+
+<footer>
+ 🇩🇿 CALL CENTER 213<br>
+ GRAND LINE COMMAND CENTER V9.0<br>
+ DIGITAL TRAINING LAB
+</footer>
+
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const agents = [
+ {name:"DRAGON",icon:"🐉",color:"#ffd05c"},
+ {name:"ACE",icon:"🔥",color:"#ff7546"},
+ {name:"THUNDER",icon:"⚡",color:"#37e6ff"},
+ {name:"DEVIL",icon:"🍇",color:"#bc83ff"},
+ {name:"SHADOW",icon:"🌑",color:"#aa8cff"},
+ {name:"KING",icon:"👑",color:"#ffd05c"},
+ {name:"HAKI",icon:"🍈",color:"#41ffaa"},
+ {name:"OCEAN",icon:"🌊",color:"#57aaff"}
+].map((agent,index)=>({
+ ...agent,
+ id:index,
+ extension:101+index,
+ state:"available",
+ started:0
+}));
+
+let completed=0;
+let xp=0;
+
+function log(message){
+
+ const row=document.createElement("div");
+
+ row.textContent=
+ "["+new Date().toLocaleTimeString("fr-FR")+"] "
+ +message;
+
+ $("journal").appendChild(row);
+
+ while($("journal").children.length>100){
+  $("journal").firstChild.remove();
+ }
+
+ $("journal").scrollTop=
+ $("journal").scrollHeight;
+}
+
+function renderAgents(){
+
+ $("agents").innerHTML=agents.map(agent=>`
+
+ <div class="agent"
+ id="agent-${agent.id}"
+ style="--aura:${agent.color}">
+
+  <div class="avatar">${agent.icon}</div>
+
+  <h3>${agent.name}</h3>
+
+  <div class="subtitle">
+   EXT ${agent.extension}
+  </div>
+
+  <div class="status"
+   id="status-${agent.id}">
+   ● Disponible
+  </div>
+
+  <div class="wave">
+   <span></span><span></span>
+   <span></span><span></span>
+   <span></span><span></span>
+   <span></span>
+  </div>
+
+  <div class="clock"
+   id="clock-${agent.id}">
+   00:00
+  </div>
+
+  <button class="start"
+   id="start-${agent.id}"
+   onclick="startSession(${agent.id})">
+   ▶ EXERCICE
+  </button>
+
+  <button class="hold"
+   id="hold-${agent.id}"
+   onclick="holdSession(${agent.id})"
+   disabled>
+   ⏸ PAUSE
+  </button>
+
+  <button class="stop"
+   id="stop-${agent.id}"
+   onclick="endSession(${agent.id})"
+   disabled>
+   ■ TERMINER
+  </button>
+
+ </div>
+
+ `).join("");
+
+ updateStats();
+}
+
+function startSession(id){
+
+ const agent=agents[id];
+
+ if(agent.state!=="available")return;
+
+ agent.state="active";
+ agent.started=Date.now();
+
+ log(agent.name+" : exercice démarré");
+
+ updateStats();
+}
+
+function holdSession(id){
+
+ const agent=agents[id];
+
+ if(agent.state==="available")return;
+
+ if(agent.state==="active"){
+  agent.state="hold";
+  log(agent.name+" : exercice en pause");
+ }else{
+  agent.state="active";
+  log(agent.name+" : exercice repris");
+ }
+
+ updateStats();
+}
+
+function endSession(id){
+
+ const agent=agents[id];
+
+ if(agent.state==="available")return;
+
+ agent.state="available";
+ agent.started=0;
+
+ completed++;
+ xp+=100;
+
+ log(agent.name+" : exercice terminé +100 XP");
+
+ updateStats();
+}
+
+function updateStats(){
+
+ let active=0;
+ let hold=0;
+ let available=0;
+
+ agents.forEach(agent=>{
+
+  const id=agent.id;
+
+  if(agent.state==="active")active++;
+  if(agent.state==="hold")hold++;
+  if(agent.state==="available")available++;
+
+  const labels={
+   available:"● Disponible",
+   active:"● Exercice actif",
+   hold:"● En pause"
+  };
+
+  const colors={
+   available:"#41ffaa",
+   active:"#37e6ff",
+   hold:"#ffd05c"
+  };
+
+  $("status-"+id).textContent=
+   labels[agent.state];
+
+  $("status-"+id).style.color=
+   colors[agent.state];
+
+  $("agent-"+id).classList.toggle(
+   "active",agent.state==="active"
+  );
+
+  $("start-"+id).disabled=
+   agent.state!=="available";
+
+  $("hold-"+id).disabled=
+   agent.state==="available";
+
+  $("stop-"+id).disabled=
+   agent.state==="available";
+
+  $("hold-"+id).textContent=
+   agent.state==="hold"
+   ?"▶ REPRENDRE"
+   :"⏸ PAUSE";
+
+ });
+
+ $("activeCount").textContent=active;
+ $("holdCount").textContent=hold;
+ $("availableCount").textContent=available;
+ $("completedCount").textContent=completed;
+ $("xp").textContent=xp;
+
+ let rank="ROOKIE";
+
+ if(xp>=300)rank="⚔️ GRAND LINE";
+ if(xp>=600)rank="🔥 HAKI MASTER";
+ if(xp>=1000)rank="👑 KING OF THE CODE";
+
+ $("rank").textContent=rank;
+
+ $("rankText").textContent=
+ "Expérience virtuelle : "+xp+" XP";
+}
+
+setInterval(()=>{
+
+ agents.forEach(agent=>{
+
+  const seconds=agent.started
+   ?Math.floor((Date.now()-agent.started)/1000)
+   :0;
+
+  const minutes=String(
+   Math.floor(seconds/60)
+  ).padStart(2,"0");
+
+  const remaining=String(
+   seconds%60
+  ).padStart(2,"0");
+
+  $("clock-"+agent.id).textContent=
+   minutes+":"+remaining;
+
+ });
+
+},1000);
+
+function clearJournal(){
+ $("journal").textContent="";
+}
+
+function resetLab(){
+
+ agents.forEach(agent=>{
+  agent.state="available";
+  agent.started=0;
+ });
+
+ completed=0;
+ xp=0;
+
+ renderAgents();
+ clearJournal();
+
+ log("Laboratoire réinitialisé");
+}
+
+renderAgents();
+
+log("COMMAND CENTER V9.0 initialisé");
+log("8 agents virtuels disponibles");
+log("Mode pédagogique local activé");
+
+</script>
+
+<script src="./navigation.js"></script>
+
+</body>
+</html>
