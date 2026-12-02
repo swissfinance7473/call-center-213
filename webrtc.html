@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CALL CENTER 213 - WebRTC Lab</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:18px;
+ background:#080d19;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+.container{
+ max-width:750px;
+ margin:auto;
+ text-align:center;
+}
+
+h1{
+ color:#ffd05c;
+ font-size:27px;
+}
+
+.subtitle{
+ font-size:11px;
+ color:#aabbd0;
+ letter-spacing:2px;
+}
+
+.dragon{
+ font-size:70px;
+ animation:float 3s infinite;
+ filter:drop-shadow(0 0 20px #ffd05c);
+}
+
+@keyframes float{
+ 50%{transform:translateY(-9px)}
+}
+
+.card{
+ padding:18px;
+ margin:18px 0;
+ background:#141c30;
+ border:1px solid #bc83ff;
+ border-radius:20px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+.phone{
+ padding:20px 10px;
+ background:#10182b;
+ border:1px solid #37e6ff;
+ border-radius:18px;
+}
+
+.avatar{
+ font-size:45px;
+ animation:float 3s infinite;
+}
+
+button{
+ width:100%;
+ padding:15px;
+ margin:6px 0;
+ background:#24334c;
+ color:white;
+ border:1px solid #68529c;
+ border-radius:13px;
+ font-size:14px;
+ font-weight:bold;
+}
+
+button:disabled{
+ opacity:.4;
+}
+
+.green{background:#126c50}
+.red{background:#802d40}
+.gold{background:#846126}
+
+textarea{
+ width:100%;
+ height:120px;
+ padding:12px;
+ border:1px solid #536078;
+ border-radius:12px;
+ background:#080e1b;
+ color:#41ffaa;
+ font-size:16px;
+}
+
+#status{
+ color:#41ffaa;
+ padding:15px;
+ line-height:1.6;
+}
+
+#clock{
+ font-size:35px;
+ color:#ffd05c;
+ font-family:monospace;
+ margin:20px;
+}
+
+.wave{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:4px;
+ height:65px;
+}
+
+.wave span{
+ width:4px;
+ height:5px;
+ border-radius:8px;
+ background:#41ffaa;
+}
+
+.wave.connected span{
+ animation:signal 1s infinite;
+ box-shadow:0 0 10px #41ffaa;
+}
+
+@keyframes signal{
+ 50%{height:45px}
+}
+
+small,p{
+ line-height:1.7;
+}
+
+a{color:#67a3ff}
+
+footer{
+ color:#8498b5;
+ font-size:11px;
+ line-height:2;
+ padding:25px 0;
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="subtitle">
+ ● REAL AUDIO CONNECTION LAB
+</div>
+
+<div class="dragon">🐉🎧</div>
+
+<h1>🇩🇿 CALL CENTER 213</h1>
+
+<div class="subtitle">
+ GRAND LINE WEBRTC V16.0
+</div>
+
+<p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧 🇩🇪 🇺🇸</p>
+
+<section class="card">
+
+<h2>⚡ Connexion audio directe</h2>
+
+<div class="grid">
+
+ <div class="phone">
+  <div class="avatar">🐉</div>
+  <h3>POSTE A</h3>
+  <small>Initiateur</small>
+ </div>
+
+ <div class="phone">
+  <div class="avatar">🔥</div>
+  <h3>POSTE B</h3>
+  <small>Participant</small>
+ </div>
+
+</div>
+
+<div id="status">
+ En attente de connexion
+</div>
+
+<div class="wave" id="wave"></div>
+
+<div id="clock">00:00</div>
+
+<audio id="remoteAudio" autoplay
+ playsinline controls></audio>
+
+<button class="green" id="listen">
+ 🔊 ACTIVER L'ÉCOUTE
+</button>
+
+<button class="gold" id="mute" disabled>
+ 🔇 COUPER LE MICRO
+</button>
+
+<button class="red" id="stop">
+ 📞 TERMINER LA CONNEXION
+</button>
+
+</section>
+
+<section class="card">
+
+<h2>🐉 Étape 1 — Poste A</h2>
+
+<p>Génère une invitation de connexion.</p>
+
+<button class="green" id="offer">
+ CRÉER UNE INVITATION
+</button>
+
+<h3>🔥 Étape 2 — Poste B</h3>
+
+<p>
+ Colle l'invitation reçue dans la zone
+ ci-dessous et accepte la connexion.
+</p>
+
+<textarea id="incoming"
+placeholder="Colle ici le code reçu"></textarea>
+
+<button id="answer">
+ ACCEPTER L'INVITATION
+</button>
+
+<h3>⚡ Étape 3 — Échange des codes</h3>
+
+<textarea id="outgoing" readonly
+placeholder="Ton code apparaîtra ici"></textarea>
+
+<button id="copy">
+ 📋 COPIER MON CODE
+</button>
+
+<p>
+ Le poste B transmet son code de réponse
+ au poste A.
+</p>
+
+<button class="green" id="finish" disabled>
+ FINALISER LA CONNEXION
+</button>
+
+</section>
+
+<section class="card">
+
+<h2>🔐 Conditions du laboratoire</h2>
+
+<p>
+ Deux participants consentants,
+ deux navigateurs et un même réseau Wi-Fi.
+</p>
+
+<p>
+ Aucun numéro téléphonique utilisé.
+ Aucun enregistrement sonore.
+ Aucun serveur téléphonique.
+</p>
+
+<p>
+ Ne publie pas les codes de connexion.
+ Ils contiennent des informations techniques
+ nécessaires à la session.
+</p>
+
+<a href="./home.html">
+ 🏴‍☠️ RETOUR AU QUARTIER GÉNÉRAL
+</a>
+
+</section>
+
+<footer>
+ 🇩🇿 CALL CENTER 213<br>
+ GRAND LINE WEBRTC LAB V16.0<br>
+ REAL PEER-TO-PEER AUDIO
+</footer>
+
+</div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+let peer=null;
+let stream=null;
+let timer=null;
+let started=0;
+let muted=false;
+let busy=false;
+let generation=0;
+
+for(let i=0;i<35;i++){
+ const bar=document.createElement("span");
+ bar.style.animationDelay=-(i%8)*.1+"s";
+ $("wave").appendChild(bar);
+}
+
+function status(message){
+ $("status").textContent=message;
+}
+
+function updateButtons(){
+
+ $("offer").disabled=busy||!!peer;
+ $("answer").disabled=busy||!!peer;
+
+ $("finish").disabled=
+  busy||!peer||
+  peer.signalingState!=="have-local-offer";
+
+ $("mute").disabled=
+  !peer||peer.connectionState!=="connected";
+
+}
+
+async function setup(){
+
+ if(!navigator.mediaDevices||
+    !window.RTCPeerConnection){
+  throw new Error("Navigateur incompatible");
+ }
+
+ const request=generation;
+
+ const input=
+  await navigator.mediaDevices.getUserMedia({
+   audio:{
+    echoCancellation:true,
+    noiseSuppression:true
+   },
+   video:false
+  });
+
+ if(request!==generation){
+  input.getTracks().forEach(t=>t.stop());
+  throw new Error("Test annulé");
+ }
+
+ stream=input;
+
+ peer=new RTCPeerConnection({
+  iceServers:[]
+ });
+
+ const connection=peer;
+
+ stream.getTracks().forEach(track=>{
+  connection.addTrack(track,stream);
+ });
+
+ connection.ontrack=event=>{
+
+  if(peer!==connection)return;
+
+  $("remoteAudio").srcObject=
+   event.streams[0]||
+   new MediaStream([event.track]);
+
+  $("remoteAudio").play().catch(()=>{
+   status("Appuie sur ACTIVER L'ÉCOUTE");
+  });
+
+ };
+
+ connection.onconnectionstatechange=()=>{
+
+  if(peer!==connection)return;
+
+  const state=connection.connectionState;
+
+  $("wave").classList.toggle(
+   "connected",state==="connected"
+  );
+
+  if(state==="connected"){
+
+   status("● CONNEXION AUDIO ACTIVE");
+
+   if(!started)started=Date.now();
+
+   if(!timer){
+
+    timer=setInterval(()=>{
+
+     const elapsed=Math.floor(
+      (Date.now()-started)/1000
+     );
+
+     $("clock").textContent=
+      String(Math.floor(elapsed/60))
+      .padStart(2,"0")+":"+
+      String(elapsed%60).padStart(2,"0");
+
+    },1000);
+
+   }
+
+  }else if(state==="failed"){
+   status("Connexion impossible sur ce réseau");
+  }else if(state==="disconnected"){
+   status("Connexion interrompue");
+  }else{
+   status("État WebRTC : "+state);
+  }
+
+  updateButtons();
+
+ };
+
+ return connection;
+}
+
+function waitForIce(connection){
+
+ if(connection.iceGatheringState==="complete"){
+  return Promise.resolve();
+ }
+
+ return new Promise((resolve,reject)=>{
+
+  function cleanup(){
+   clearTimeout(timeout);
+   connection.removeEventListener(
+    "icegatheringstatechange",check
+   );
+  }
+
+  function check(){
+   if(connection.iceGatheringState==="complete"){
+    cleanup();
+    resolve();
+   }
+  }
+
+  const timeout=setTimeout(()=>{
+   cleanup();
+   reject(new Error("Collecte réseau incomplète"));
+  },15000);
+
+  connection.addEventListener(
+   "icegatheringstatechange",check
+  );
+
+  check();
+
+ });
+}
+
+function readCode(expected){
+
+ const data=JSON.parse($("incoming").value);
+
+ if(data.type!==expected||
+    typeof data.sdp!=="string"){
+  throw new Error("Code de connexion incorrect");
+ }
+
+ return {type:data.type,sdp:data.sdp};
+}
+
+async function run(action){
+
+ if(busy)return;
+
+ const request=generation;
+
+ busy=true;
+ updateButtons();
+
+ try{
+  await action();
+ }catch(error){
+
+  if(request===generation){
+   stop();
+   status("Erreur : "+error.message);
+  }
+
+ }finally{
+  if(request===generation){
+   busy=false;
+   updateButtons();
+  }
+ }
+
+}
+
+$("offer").onclick=()=>run(async()=>{
+
+ status("Autorisation du microphone...");
+
+ const connection=await setup();
+
+ await connection.setLocalDescription(
+  await connection.createOffer()
+ );
+
+ await waitForIce(connection);
+
+ if(peer!==connection)return;
+
+ $("outgoing").value=JSON.stringify(
+  connection.localDescription
+ );
+
+ status("Invitation prête à transmettre au poste B");
+
+});
+
+$("answer").onclick=()=>run(async()=>{
+
+ const invitation=readCode("offer");
+
+ const connection=await setup();
+
+ await connection.setRemoteDescription(
+  invitation
+ );
+
+ await connection.setLocalDescription(
+  await connection.createAnswer()
+ );
+
+ await waitForIce(connection);
+
+ if(peer!==connection)return;
+
+ $("outgoing").value=JSON.stringify(
+  connection.localDescription
+ );
+
+ status("Transmets cette réponse au poste A");
+
+});
+
+$("finish").onclick=()=>run(async()=>{
+
+ if(!peer)return;
+
+ const response=readCode("answer");
+
+ await peer.setRemoteDescription(response);
+
+ status("Connexion en cours...");
+
+});
+
+$("copy").onclick=async()=>{
+
+ if(!$("outgoing").value)return;
+
+ try{
+
+  await navigator.clipboard.writeText(
+   $("outgoing").value
+  );
+
+  status("Code copié");
+
+ }catch(e){
+
+  $("outgoing").focus();
+  $("outgoing").select();
+
+  status("Copie manuellement le texte sélectionné");
+
+ }
+
+};
+
+$("listen").onclick=async()=>{
+
+ try{
+  await $("remoteAudio").play();
+ }catch(e){
+  status("Flux audio pas encore disponible");
+ }
+
+};
+
+$("mute").onclick=()=>{
+
+ if(!stream)return;
+
+ muted=!muted;
+
+ stream.getAudioTracks().forEach(track=>{
+  track.enabled=!muted;
+ });
+
+ $("mute").textContent=
+  muted?"🎙️ RÉACTIVER LE MICRO":
+  "🔇 COUPER LE MICRO";
+
+};
+
+function stop(){
+
+ generation++;
+
+ if(peer){
+  peer.ontrack=null;
+  peer.onconnectionstatechange=null;
+  peer.close();
+ }
+
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+ }
+
+ clearInterval(timer);
+
+ peer=null;
+ stream=null;
+ timer=null;
+ started=0;
+ busy=false;
+ muted=false;
+
+ $("remoteAudio").srcObject=null;
+ $("incoming").value="";
+ $("outgoing").value="";
+ $("clock").textContent="00:00";
+ $("mute").textContent="🔇 COUPER LE MICRO";
+ $("wave").classList.remove("connected");
+
+ status("Connexion terminée");
+
+ updateButtons();
+
+}
+
+$("stop").onclick=stop;
+
+window.addEventListener("pagehide",stop);
+
+updateButtons();
+
+</script>
+
+<script src="./navigation.js"></script>
+
+</body>
+</html>
