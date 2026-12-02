@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CALL CENTER 213 - Performance</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:18px;
+ color:white;
+ min-height:100vh;
+ background:#080d19;
+ font-family:-apple-system,Arial,sans-serif;
+}
+
+.container{
+ max-width:900px;
+ margin:auto;
+}
+
+header{
+ text-align:center;
+ padding:25px 0;
+}
+
+h1{
+ color:#ffd05c;
+ font-size:28px;
+ font-style:italic;
+}
+
+.dragon{
+ font-size:70px;
+ animation:float 3s infinite;
+ filter:drop-shadow(0 0 20px #ffd05c);
+}
+
+@keyframes float{
+ 50%{transform:translateY(-9px)}
+}
+
+.subtitle{
+ color:#aabbd0;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+.card{
+ padding:20px;
+ margin:18px 0;
+ border:1px solid #bc83ff;
+ border-radius:20px;
+ background:#141c30;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+.stat{
+ padding:16px;
+ background:#10182b;
+ border-radius:15px;
+}
+
+.value{
+ font-size:28px;
+ color:#ffd05c;
+ font-weight:900;
+ margin:10px 0;
+}
+
+.skill{
+ margin:24px 0;
+}
+
+.skill-title{
+ display:flex;
+ justify-content:space-between;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.progress{
+ height:12px;
+ margin:12px 0;
+ border-radius:20px;
+ background:#29354c;
+ overflow:hidden;
+}
+
+.fill{
+ height:100%;
+ width:0%;
+ border-radius:20px;
+ background:var(--color);
+ box-shadow:0 0 15px var(--color);
+ transition:width 1.5s ease;
+}
+
+.rank{
+ text-align:center;
+ color:#ffd05c;
+}
+
+.rank-icon{
+ font-size:70px;
+ animation:float 3s infinite;
+ filter:drop-shadow(0 0 20px #ffd05c);
+}
+
+button,a.action{
+ display:block;
+ width:100%;
+ padding:15px;
+ margin:10px 0;
+ border:1px solid #495875;
+ border-radius:14px;
+ background:#23334d;
+ color:white;
+ font-size:13px;
+ font-weight:bold;
+ text-align:center;
+ text-decoration:none;
+ cursor:pointer;
+}
+
+.gold{
+ background:#ffd05c!important;
+ color:#161616!important;
+}
+
+.medal{
+ padding:15px;
+ margin:10px 0;
+ border:1px solid #ffffff20;
+ background:#ffffff08;
+ border-radius:12px;
+}
+
+footer{
+ text-align:center;
+ padding:25px 0;
+ color:#8498b5;
+ font-size:11px;
+ line-height:2;
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+ }
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+
+ <div class="subtitle">
+  ● PERFORMANCE SYSTEM V11.0
+ </div>
+
+ <div class="dragon">🐉🏆</div>
+
+ <h1>🇩🇿 CALL CENTER 213</h1>
+
+ <div class="subtitle">
+  GRAND LINE PERFORMANCE CENTER
+ </div>
+
+ <p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧 🇩🇪 🇺🇸</p>
+
+</header>
+
+<section class="card">
+
+ <h2>📊 Statistiques personnelles</h2>
+
+ <div class="grid">
+
+  <div class="stat">
+   <div>🏆</div>
+   <div class="value" id="xp">0</div>
+   <div class="subtitle">EXPÉRIENCE XP</div>
+  </div>
+
+  <div class="stat">
+   <div>🎓</div>
+   <div class="value" id="percent">0%</div>
+   <div class="subtitle">FORMATION</div>
+  </div>
+
+  <div class="stat">
+   <div>🔥</div>
+   <div class="value" id="level">01</div>
+   <div class="subtitle">NIVEAU</div>
+  </div>
+
+  <div class="stat">
+   <div>🎯</div>
+   <div class="value" id="passed">0/4</div>
+   <div class="subtitle">MODULES VALIDÉS</div>
+  </div>
+
+ </div>
+
+</section>
+
+<section class="card">
+
+ <h2>⚡ Compétences de formation</h2>
+
+ <div id="skills"></div>
+
+</section>
+
+<section class="card rank">
+
+ <div class="rank-icon" id="rankIcon">
+  🏴‍☠️
+ </div>
+
+ <h2 id="rankName">ROOKIE</h2>
+
+ <p id="rankText">
+  Poursuis ta formation.
+ </p>
+
+</section>
+
+<section class="card">
+
+ <h2>👑 Collection de récompenses</h2>
+
+ <div id="medals"></div>
+
+</section>
+
+<section class="card">
+
+ <h2>🎯 Prochain objectif</h2>
+
+ <p id="objective"></p>
+
+ <a class="action gold"
+ href="./academy.html">
+  🎓 CONTINUER MA FORMATION
+ </a>
+
+ <a class="action"
+ href="./command.html">
+  🎧 COMMAND CENTER
+ </a>
+
+ <a class="action"
+ href="./audio.html">
+  🍇 AUDIO STUDIO
+ </a>
+
+ <button onclick="updatePerformance()">
+  ↻ ACTUALISER LES RÉSULTATS
+ </button>
+
+ <p class="subtitle" id="updated"></p>
+
+</section>
+
+<section class="card">
+
+ <h2>🔐 Informations</h2>
+
+ <p>
+  Les résultats proviennent des modules
+  validés dans Haki Academy.
+ </p>
+
+ <p>
+  Les données sont sauvegardées localement
+  dans ton navigateur.
+ </p>
+
+ <p>
+  Les XP et les grades sont des récompenses
+  pédagogiques virtuelles.
+ </p>
+
+</section>
+
+<footer>
+ 🇩🇿 CALL CENTER 213<br>
+ GRAND LINE PERFORMANCE V11.0<br>
+ 🐉 EXPLORE · LEARN · MASTER
+</footer>
+
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const skills = [
+ {
+  key:"service",
+  name:"Service client",
+  icon:"🎧",
+  color:"#ffd05c"
+ },
+ {
+  key:"audio",
+  name:"Audio Master",
+  icon:"🍇",
+  color:"#bc83ff"
+ },
+ {
+  key:"network",
+  name:"Network Haki",
+  icon:"⚡",
+  color:"#37e6ff"
+ },
+ {
+  key:"security",
+  name:"Security Lab",
+  icon:"🛡️",
+  color:"#41ffaa"
+ }
+];
+
+function updatePerformance(){
+
+ let saved={};
+
+ try{
+  saved=JSON.parse(
+   localStorage.getItem("cc213-academy")
+   ||"{}"
+  )||{};
+ }catch(e){
+  saved={};
+ }
+
+ const count=skills.filter(
+  skill=>saved[skill.key]===true
+ ).length;
+
+ $("xp").textContent=count*100;
+ $("percent").textContent=count*25+"%";
+ $("passed").textContent=count+"/4";
+ $("level").textContent="0"+(count+1);
+
+ $("skills").replaceChildren();
+ $("medals").replaceChildren();
+
+ skills.forEach(skill=>{
+
+  const done=saved[skill.key]===true;
+
+  const row=document.createElement("div");
+
+  row.className="skill";
+
+  row.innerHTML=`
+   <div class="skill-title">
+    <span>${skill.icon} ${skill.name}</span>
+    <span>${done?"100%":"0%"}</span>
+   </div>
+   <div class="progress">
+    <div class="fill"
+     style="--color:${skill.color}">
+    </div>
+   </div>
+  `;
+
+  $("skills").appendChild(row);
+
+  requestAnimationFrame(()=>{
+   requestAnimationFrame(()=>{
+    row.querySelector(".fill").style.width=
+     done?"100%":"0%";
+   });
+  });
+
+  const medal=document.createElement("div");
+
+  medal.className="medal";
+
+  medal.textContent=
+   (done?"🏅 DÉBLOQUÉ — ":"🔒 VERROUILLÉ — ")
+   +skill.name;
+
+  $("medals").appendChild(medal);
+
+ });
+
+ const ranks=[
+  ["🏴‍☠️","ROOKIE"],
+  ["🍇","DEVIL APPRENTICE"],
+  ["⚡","HAKI WARRIOR"],
+  ["🐉","HAKI MASTER"],
+  ["👑","KING OF THE CODE"]
+ ];
+
+ $("rankIcon").textContent=ranks[count][0];
+ $("rankName").textContent=ranks[count][1];
+
+ $("rankText").textContent=
+  count===4
+  ?"Toutes les formations sont validées !"
+  :"Encore "+(4-count)+" formation(s).";
+
+ const next=skills.find(
+  skill=>saved[skill.key]!==true
+ );
+
+ $("objective").textContent=
+  next
+  ?"Valider le module : "+next.name
+  :"🏆 Tous les objectifs Academy sont atteints.";
+
+ $("updated").textContent=
+  "Actualisé à "+
+  new Date().toLocaleTimeString("fr-FR");
+
+}
+
+window.addEventListener(
+ "pageshow",updatePerformance
+);
+
+window.addEventListener(
+ "storage",updatePerformance
+);
+
+updatePerformance();
+
+</script>
+
+<script src="./navigation.js"></script>
+
+</body>
+</html>
