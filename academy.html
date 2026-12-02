@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CALL CENTER 213 - Haki Academy</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:18px;
+ color:white;
+ min-height:100vh;
+ background:#080d19;
+ font-family:-apple-system,Arial,sans-serif;
+}
+
+.container{
+ max-width:900px;
+ margin:auto;
+}
+
+header{
+ text-align:center;
+ padding:25px 10px;
+}
+
+h1{
+ color:#ffd05c;
+ font-size:28px;
+ font-style:italic;
+}
+
+.subtitle{
+ color:#9eafca;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+.dragon{
+ font-size:65px;
+ animation:dragonFloat 3s infinite;
+ filter:drop-shadow(0 0 20px #ffd05c);
+}
+
+@keyframes dragonFloat{
+ 50%{transform:translateY(-9px)}
+}
+
+.card{
+ padding:20px;
+ margin:18px 0;
+ background:#141c30;
+ border:1px solid #8564bd;
+ border-radius:20px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+.module{
+ min-height:165px;
+ padding:17px 10px;
+ text-align:center;
+ color:var(--accent);
+ background:#131b30;
+ border:1px solid var(--accent);
+ border-radius:18px;
+ cursor:pointer;
+}
+
+.module .emoji{
+ font-size:42px;
+ filter:drop-shadow(0 0 12px var(--accent));
+}
+
+.module h3{
+ font-size:14px;
+ font-weight:900;
+}
+
+.module p{
+ color:#aebbd2;
+ font-size:11px;
+ line-height:1.6;
+}
+
+.value{
+ color:#ffd05c;
+ font-size:30px;
+ font-weight:900;
+}
+
+.progress{
+ height:12px;
+ background:#26334c;
+ border-radius:20px;
+ overflow:hidden;
+ margin:20px 0;
+}
+
+.progress-fill{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#ff7546,#ffd05c);
+ transition:width .5s;
+}
+
+button{
+ width:100%;
+ padding:15px;
+ margin:6px 0;
+ border:1px solid #455675;
+ border-radius:13px;
+ background:#24334c;
+ color:white;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:disabled{
+ opacity:.6;
+ cursor:default;
+}
+
+.gold{
+ background:#ffd05c;
+ color:#17120a;
+}
+
+.green{
+ background:#125d46;
+ color:#9affcf;
+}
+
+dialog{
+ width:calc(100% - 30px);
+ max-width:550px;
+ color:white;
+ background:#12192c;
+ border:2px solid #ffd05c;
+ border-radius:22px;
+ padding:20px;
+}
+
+dialog::backdrop{
+ background:#000b;
+ backdrop-filter:blur(5px);
+}
+
+dialog h2{
+ color:#ffd05c;
+}
+
+dialog p{
+ line-height:1.7;
+}
+
+#feedback{
+ color:#41ffaa;
+ font-size:14px;
+}
+
+.medal{
+ padding:15px;
+ margin:10px 0;
+ background:#ffffff08;
+ border-radius:12px;
+ border:1px solid #ffffff15;
+}
+
+footer{
+ text-align:center;
+ font-size:11px;
+ color:#8498b5;
+ padding:25px 0;
+ line-height:2;
+}
+
+a{
+ color:#67a3ff;
+ text-decoration:none;
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="subtitle">
+  ● DIGITAL TRAINING CENTER
+ </div>
+
+ <div class="dragon">🐉🎧</div>
+
+ <h1>🇩🇿 CALL CENTER 213</h1>
+
+ <div class="subtitle">
+  HAKI TRAINING ACADEMY V10.0
+ </div>
+
+ <p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧 🇩🇪 🇺🇸</p>
+
+ <a href="./home.html">
+  🏴‍☠️ Quartier général
+ </a>
+</header>
+
+<section class="card">
+ <h2>🏆 Ton expérience</h2>
+
+ <div class="value" id="rank">
+  ROOKIE
+ </div>
+
+ <p id="xpText">0 XP / 400 XP</p>
+
+ <div class="progress">
+  <div class="progress-fill"
+       id="progressBar"></div>
+ </div>
+
+ <p id="completedText">
+  0 / 4 formations validées
+ </p>
+</section>
+
+<section class="card">
+ <h2>⚔️ Centre de formation</h2>
+
+ <div class="grid">
+
+  <button class="module"
+   style="--accent:#ffd05c"
+   onclick="openCourse('service')">
+
+   <span class="emoji">🎧</span>
+   <h3>SERVICE CLIENT</h3>
+   <p>Accueil, écoute et assistance.</p>
+   <span id="badge-service">100 XP</span>
+
+  </button>
+
+  <button class="module"
+   style="--accent:#bc83ff"
+   onclick="openCourse('audio')">
+
+   <span class="emoji">🍇</span>
+   <h3>AUDIO MASTER</h3>
+   <p>Microphone et qualité sonore.</p>
+   <span id="badge-audio">100 XP</span>
+
+  </button>
+
+  <button class="module"
+   style="--accent:#37e6ff"
+   onclick="openCourse('network')">
+
+   <span class="emoji">⚡</span>
+   <h3>NETWORK HAKI</h3>
+   <p>Comprendre les réseaux.</p>
+   <span id="badge-network">100 XP</span>
+
+  </button>
+
+  <button class="module"
+   style="--accent:#41ffaa"
+   onclick="openCourse('security')">
+
+   <span class="emoji">🛡️</span>
+   <h3>SECURITY LAB</h3>
+   <p>Protection et prévention des fraudes.</p>
+   <span id="badge-security">100 XP</span>
+
+  </button>
+
+ </div>
+</section>
+
+<section class="card">
+ <h2>🎙️ Entraînement audio local</h2>
+
+ <p>
+  Entraîne-toi à parler clairement,
+  à régler ton microphone et à mesurer
+  ton niveau sonore.
+ </p>
+
+ <button class="green"
+ onclick="location.href='./audio.html'">
+  OUVRIR AUDIO STUDIO
+ </button>
+
+ <button
+ onclick="location.href='./network.html'">
+  📡 OUVRIR NETWORK LAB
+ </button>
+
+ <button
+ onclick="location.href='./command.html'">
+  🎧 OUVRIR COMMAND CENTER
+ </button>
+</section>
+
+<section class="card">
+ <h2>👑 Salle des récompenses</h2>
+
+ <div id="medals"></div>
+
+ <button onclick="resetProgress()">
+  ↻ Réinitialiser ma progression
+ </button>
+</section>
+
+<section class="card">
+ <h2>🔐 Règles du laboratoire</h2>
+
+ <p>
+  Formation sur des situations fictives.
+  Respect de la confidentialité,
+  transparence et consentement.
+ </p>
+
+ <p>
+  Aucun appel réel ni collecte
+  de données personnelles.
+ </p>
+</section>
+
+<footer>
+ 🇩🇿 CALL CENTER 213<br>
+ HAKI TRAINING ACADEMY V10.0<br>
+ 🏴‍☠️ EXPLORE · LEARN · MASTER
+</footer>
+
+</div>
+
+<dialog id="courseDialog">
+
+ <h2 id="courseTitle"></h2>
+
+ <p class="subtitle" id="questionNumber"></p>
+
+ <p id="question"></p>
+
+ <div id="answers"></div>
+
+ <p id="feedback"></p>
+
+ <button class="gold"
+ id="nextButton"
+ onclick="nextQuestion()" hidden>
+  QUESTION SUIVANTE →
+ </button>
+
+ <button onclick="closeCourse()">
+  RETOUR AU QG
+ </button>
+
+</dialog>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const courses = {
+
+ service:{
+  title:"🎧 SERVICE CLIENT",
+  questions:[
+   {
+    q:"Un client rencontre un problème. Quelle est la première étape ?",
+    a:[
+     "Écouter et comprendre sa demande",
+     "L'interrompre",
+     "Promettre une solution impossible"
+    ],
+    correct:0,
+    info:"L'écoute permet de comprendre précisément le besoin."
+   },
+   {
+    q:"Une information technique est inconnue. Que faire ?",
+    a:[
+     "Inventer une réponse",
+     "Vérifier auprès d'une source fiable",
+     "Ignorer la question"
+    ],
+    correct:1,
+    info:"Une information vérifiée est préférable à une réponse inventée."
+   },
+   {
+    q:"Comment terminer une assistance ?",
+    a:[
+     "Couper immédiatement",
+     "Demander des données inutiles",
+     "Résumer la solution et vérifier sa compréhension"
+    ],
+    correct:2,
+    info:"Un résumé clair facilite la compréhension."
+   }
+  ]
+ },
+
+ audio:{
+  title:"🍇 AUDIO MASTER",
+  questions:[
+   {
+    q:"À quoi sert un microphone ?",
+    a:[
+     "Capturer le son",
+     "Mesurer la vitesse Internet",
+     "Afficher une image"
+    ],
+    correct:0,
+    info:"Le microphone transforme le son en signal."
+   },
+   {
+    q:"Que signifie dBFS ?",
+    a:[
+     "Une adresse réseau",
+     "Un niveau audio numérique relatif au maximum",
+     "Un format de texte"
+    ],
+    correct:1,
+    info:"0 dBFS correspond au maximum numérique de référence."
+   },
+   {
+    q:"Comment réduire un bruit ambiant gênant ?",
+    a:[
+     "Augmenter tous les volumes",
+     "Saturer le microphone",
+     "Utiliser un environnement calme"
+    ],
+    correct:2,
+    info:"Un environnement calme améliore la qualité audio."
+   }
+  ]
+ },
+
+ network:{
+  title:"⚡ NETWORK HAKI",
+  questions:[
+   {
+    q:"Que représente la latence ?",
+    a:[
+     "Le délai de transmission",
+     "Le volume du casque",
+     "La taille de l'écran"
+    ],
+    correct:0,
+    info:"La latence correspond au temps de transmission."
+   },
+   {
+    q:"Que représente le jitter ?",
+    a:[
+     "La luminosité",
+     "La variation des délais de transmission",
+     "Le nombre de microphones"
+    ],
+    correct:1,
+    info:"Un jitter important peut perturber le son en temps réel."
+   },
+   {
+    q:"Que signifie packet loss ?",
+    a:[
+     "Une augmentation du volume",
+     "Un changement de navigateur",
+     "Une perte de paquets de données"
+    ],
+    correct:2,
+    info:"Des paquets transmis n'arrivent pas à destination."
+   }
+  ]
+ },
+
+ security:{
+  title:"🛡️ SECURITY LAB",
+  questions:[
+   {
+    q:"Un inconnu demande un code bancaire confidentiel. Que faire ?",
+    a:[
+     "Le communiquer",
+     "Refuser et contacter sa banque par un canal officiel",
+     "Le publier"
+    ],
+    correct:1,
+    info:"Les codes confidentiels ne doivent jamais être communiqués."
+   },
+   {
+    q:"Comment vérifier une demande bancaire inattendue ?",
+    a:[
+     "Utiliser les coordonnées officielles de la banque",
+     "Faire confiance au numéro affiché",
+     "Cliquer sur un lien inconnu"
+    ],
+    correct:0,
+    info:"Le numéro affiché ne garantit pas l'identité de l'appelant."
+   },
+   {
+    q:"Peut-on enregistrer secrètement les conversations du laboratoire ?",
+    a:[
+     "Toujours",
+     "Uniquement si le son est faible",
+     "Non, il faut respecter la confidentialité et les règles applicables"
+    ],
+    correct:2,
+    info:"La protection de la vie privée est essentielle."
+   }
+  ]
+ }
+
+};
+
+let completed = {};
+
+try{
+ completed = JSON.parse(
+  localStorage.getItem("cc213-academy") || "{}"
+ ) || {};
+}catch(e){
+ completed = {};
+}
+
+let selectedCourse = "";
+let current = 0;
+let score = 0;
+let answered = false;
+
+function save(){
+
+ try{
+  localStorage.setItem(
+   "cc213-academy",
+   JSON.stringify(completed)
+  );
+ }catch(e){}
+
+ updateProgress();
+}
+
+function updateProgress(){
+
+ const count = Object.keys(courses)
+  .filter(key=>completed[key]).length;
+
+ const xp = count * 100;
+
+ $("xpText").textContent =
+  xp + " XP / 400 XP";
+
+ $("progressBar").style.width =
+  count / 4 * 100 + "%";
+
+ $("completedText").textContent =
+  count + " / 4 formations validées";
+
+ let rank = "🏴‍☠️ ROOKIE";
+
+ if(count>=1)rank="🍇 GRAND LINE";
+ if(count>=2)rank="⚡ HAKI WARRIOR";
+ if(count>=3)rank="🐉 HAKI MASTER";
+ if(count===4)rank="👑 KING OF THE CODE";
+
+ $("rank").textContent = rank;
+
+ $("medals").replaceChildren();
+
+ Object.keys(courses).forEach(key=>{
+
+  $("badge-"+key).textContent =
+   completed[key]?"✅ VALIDÉ":"100 XP";
+
+  const medal = document.createElement("div");
+
+  medal.className="medal";
+
+  medal.textContent =
+   (completed[key]?"🏅 ":"🔒 ") +
+   courses[key].title;
+
+  $("medals").appendChild(medal);
+
+ });
+}
+
+function openCourse(key){
+
+ selectedCourse=key;
+ current=0;
+ score=0;
+ answered=false;
+
+ $("courseTitle").textContent=
+  courses[key].title;
+
+ renderQuestion();
+
+ $("courseDialog").showModal();
+}
+
+function closeCourse(){
+ $("courseDialog").close();
+}
+
+function renderQuestion(){
+
+ answered=false;
+
+ const questions =
+  courses[selectedCourse].questions;
+
+ const item = questions[current];
+
+ $("questionNumber").textContent =
+  "QUESTION "+(current+1)+" / "+questions.length;
+
+ $("question").textContent=item.q;
+
+ $("feedback").textContent="";
+
+ $("nextButton").hidden=true;
+
+ $("answers").replaceChildren();
+
+ item.a.forEach((answer,index)=>{
+
+  const button=document.createElement("button");
+
+  button.textContent=answer;
+
+  button.onclick=()=>{
+
+   if(answered)return;
+
+   answered=true;
+
+   if(index===item.correct){
+
+    score++;
+    button.style.borderColor="#41ffaa";
+
+    $("feedback").textContent=
+     "✅ Bonne réponse ! "+item.info;
+
+   }else{
+
+    button.style.borderColor="#ff526f";
+
+    $("feedback").textContent=
+     "Réponse correcte : "+
+     item.a[item.correct]+
+     ". "+item.info;
+
+   }
+
+   Array.from($("answers").children)
+    .forEach(b=>b.disabled=true);
+
+   $("nextButton").hidden=false;
+
+  };
+
+  $("answers").appendChild(button);
+
+ });
+}
+
+function nextQuestion(){
+
+ if(!answered)return;
+
+ answered=false;
+ current++;
+
+ const questions =
+  courses[selectedCourse].questions;
+
+ if(current<questions.length){
+
+  renderQuestion();
+  return;
+
+ }
+
+ $("answers").replaceChildren();
+ $("nextButton").hidden=true;
+
+ $("questionNumber").textContent=
+  "FORMATION TERMINÉE";
+
+ $("question").textContent=
+  "🏆 Score : "+score+" / "+questions.length;
+
+ if(score===questions.length){
+
+  completed[selectedCourse]=true;
+
+  save();
+
+  $("feedback").textContent=
+   "Formation validée ! Récompense : 100 XP.";
+
+ }else{
+
+  $("feedback").textContent=
+   "Réessaie pour obtenir toutes les bonnes réponses.";
+
+ }
+}
+
+function resetProgress(){
+
+ if(!confirm("Réinitialiser toutes les formations ?"))
+  return;
+
+ completed={};
+ save();
+
+}
+
+updateProgress();
+
+</script>
+
+<script src="./navigation.js"></script>
+
+</body>
+</html>
