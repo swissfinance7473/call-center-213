@@ -294,3 +294,187 @@ canvas {
     transition: none !important;
   }
 }
+/* ============================= */
+/* CALL CENTER EVOLUTION THEME   */
+/* ============================= */
+
+.callcenter-hero{
+  position:relative;
+  overflow:hidden;
+}
+
+.call-icons{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-bottom:14px;
+  position:relative;
+  z-index:2;
+  flex-wrap:wrap;
+}
+
+.call-icons span{
+  font-size:24px;
+  display:inline-block;
+  animation:iconPulse 2.8s ease-in-out infinite;
+  filter:drop-shadow(0 0 10px #ffffff55);
+}
+
+.call-icons span:nth-child(2){animation-delay:.2s}
+.call-icons span:nth-child(3){animation-delay:.4s}
+.call-icons span:nth-child(4){animation-delay:.6s}
+.call-icons span:nth-child(5){animation-delay:.8s}
+
+@keyframes iconPulse{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-5px) scale(1.08)}
+}
+
+.hero-particles{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff22 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 30%, #ffd05c33 0 2px, transparent 3px),
+    radial-gradient(circle at 35% 75%, #37e6ff33 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 70%, #41ffaa33 0 2px, transparent 3px);
+  animation:particlesMove 12s linear infinite;
+  opacity:.8;
+}
+
+@keyframes particlesMove{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+  100%{transform:translateY(0)}
+}
+
+.hero-mini-dashboard{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  position:relative;
+  z-index:2;
+}
+
+.hero-stat{
+  background:linear-gradient(145deg,#ffffff10,#0a1120c9);
+  border:1px solid #ffffff20;
+  border-radius:16px;
+  padding:12px 10px;
+  text-align:center;
+  box-shadow:0 0 18px #00000035;
+}
+
+.hero-stat-icon{
+  display:block;
+  font-size:22px;
+  margin-bottom:6px;
+}
+
+.hero-stat strong{
+  display:block;
+  font-size:13px;
+  color:#ffd05c;
+  letter-spacing:1px;
+}
+
+.hero-stat small{
+  display:block;
+  color:#d4def1;
+  font-size:11px;
+  margin-top:4px;
+}
+
+.call-wave{
+  margin:18px auto 6px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:5px;
+  height:38px;
+  position:relative;
+  z-index:2;
+}
+
+.call-wave span{
+  width:6px;
+  border-radius:10px;
+  background:linear-gradient(180deg,#37e6ff,#41ffaa);
+  animation:waveDance 1.2s ease-in-out infinite;
+  box-shadow:0 0 10px #37e6ff80;
+}
+
+.call-wave span:nth-child(1){height:10px;animation-delay:0s}
+.call-wave span:nth-child(2){height:18px;animation-delay:.1s}
+.call-wave span:nth-child(3){height:26px;animation-delay:.2s}
+.call-wave span:nth-child(4){height:34px;animation-delay:.3s}
+.call-wave span:nth-child(5){height:18px;animation-delay:.4s}
+.call-wave span:nth-child(6){height:12px;animation-delay:.5s}
+.call-wave span:nth-child(7){height:24px;animation-delay:.6s}
+.call-wave span:nth-child(8){height:32px;animation-delay:.7s}
+.call-wave span:nth-child(9){height:20px;animation-delay:.8s}
+.call-wave span:nth-child(10){height:14px;animation-delay:.9s}
+
+@keyframes waveDance{
+  0%,100%{transform:scaleY(.7);opacity:.7}
+  50%{transform:scaleY(1.15);opacity:1}
+}
+
+.main-mission{
+  margin-top:8px;
+}
+
+.mission-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:16px;
+}
+
+.mission-box{
+  padding:14px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#ffffff0b,#0a1020);
+  border:1px solid #ffffff15;
+  box-shadow:0 0 15px #00000035;
+}
+
+.mission-box span{
+  display:block;
+  font-size:24px;
+  margin-bottom:8px;
+}
+
+.mission-box strong{
+  display:block;
+  font-size:12px;
+  color:#ffd05c;
+  margin-bottom:6px;
+}
+
+.mission-box small{
+  color:#c0cce0;
+  font-size:11px;
+  line-height:1.5;
+}
+
+/* call center vibe sur les modules */
+.module h2::after{
+  content:"";
+  display:block;
+  width:42px;
+  height:3px;
+  margin-top:8px;
+  border-radius:6px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+}
+
+/* responsive */
+@media (max-width:640px){
+  .hero-mini-dashboard,
+  .mission-grid{
+    grid-template-columns:1fr;
+  }
+}
