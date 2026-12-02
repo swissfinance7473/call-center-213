@@ -1,0 +1,297 @@
+
+/* GRAND LINE AWAKENING V7.0 */
+
+:root {
+  --gold: #ffd05c;
+  --purple: #bc83ff;
+  --cyan: #37e6ff;
+  --green: #41ffaa;
+  --fire: #ff7546;
+}
+
+body {
+  color: #fff;
+  background:
+    repeating-conic-gradient(
+      from 20deg at 50% 0%,
+      transparent 0deg 12deg,
+      #ffffff06 12deg 14deg,
+      transparent 14deg 24deg
+    ),
+    radial-gradient(
+      ellipse at top,
+      #38215e,
+      #101c35 45%,
+      #050812 85%
+    ) !important;
+
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+
+/* TITRES MANGA BRILLANTS */
+
+h1 {
+  font-weight: 1000 !important;
+  font-style: italic;
+  color: #ffd05c !important;
+
+  text-shadow:
+    2px 3px #783619,
+    0 0 12px #ffaa00,
+    0 0 25px #ffbe0050;
+
+  animation: goldenPower 3s infinite;
+}
+
+@keyframes goldenPower {
+  0%,100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.35);
+  }
+}
+
+/* CARTES ET MODULES */
+
+.card,
+.panel,
+.module,
+.stat {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff0b,
+      #0b1021
+    ) !important;
+
+  border: 1px solid
+    var(--accent,#8e70d4) !important;
+
+  border-radius: 20px !important;
+
+  box-shadow:
+    0 0 18px #9566ff25,
+    inset 0 0 18px #ffffff04;
+
+  transition: .25s ease;
+}
+
+/* REFLET ANIMÉ */
+
+.card::after,
+.module::after,
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    #ffffff22 49%,
+    transparent 63%
+  );
+
+  transform: translateX(-140%);
+  animation: shine 5s infinite;
+}
+
+@keyframes shine {
+  0%,25% {
+    transform: translateX(-140%);
+  }
+  70%,100% {
+    transform: translateX(140%);
+  }
+}
+
+/* AURA DES FRUITS DU DÉMON */
+
+.emoji,
+.fruit,
+.pirate {
+  display: inline-block;
+
+  filter: drop-shadow(
+    0 0 12px var(--accent,#ffbd45)
+  );
+
+  animation: devilFruit 2.8s
+    ease-in-out infinite !important;
+}
+
+@keyframes devilFruit {
+  0%,100% {
+    transform: translateY(0)
+      rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-8px)
+      rotate(5deg);
+  }
+}
+
+.module:nth-child(2n) .emoji {
+  animation-delay: -.8s !important;
+}
+
+.module:nth-child(3n) .emoji {
+  animation-delay: -1.6s !important;
+}
+
+/* EFFET HAKI SUR LES MODULES */
+
+.module:hover {
+  transform: translateY(-5px)
+    scale(1.02);
+
+  box-shadow:
+    0 0 15px var(--accent,#ffd05c),
+    0 0 35px var(--accent,#ffd05c);
+}
+
+.module:active {
+  transform: scale(.95);
+}
+
+/* BANDEAU PRINCIPAL */
+
+.hero {
+  border: 2px solid #ffd05c !important;
+
+  background:
+    repeating-conic-gradient(
+      from 0deg at 50% 40%,
+      transparent 0deg 12deg,
+      #ffffff12 12deg 15deg
+    ),
+    radial-gradient(
+      ellipse at center,
+      #725322,
+      #30204e 40%,
+      #0a1023
+    ) !important;
+
+  animation: hakiPower 4s infinite;
+}
+
+@keyframes hakiPower {
+  0%,100% {
+    box-shadow: 0 0 15px #ffc34250;
+  }
+
+  50% {
+    box-shadow:
+      0 0 30px #ffc34285,
+      0 0 55px #ff8a0025;
+  }
+}
+
+/* BOUTONS PREMIUM */
+
+button {
+  border-radius: 14px !important;
+  transition: .2s ease !important;
+}
+
+button:not(.module):not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 #ffffff35,
+    0 4px 12px #0005;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+/* MENU NAKAMA */
+
+#nakama-nav {
+  border: 1px solid #ffd05c90 !important;
+
+  background:
+    linear-gradient(
+      145deg,#211c3a,#090e1f
+    ) !important;
+
+  box-shadow:
+    0 0 20px #ffc34230,
+    0 0 40px #9566ff30 !important;
+}
+
+#nakama-nav a.active {
+  background: linear-gradient(
+    135deg,
+    #ffba0030,
+    #9566ff30
+  ) !important;
+
+  color: #ffdb80 !important;
+
+  box-shadow:
+    0 0 12px #ffba0030 !important;
+}
+
+/* BARRES DE PROGRESSION */
+
+.progress-fill {
+  background: linear-gradient(
+    90deg,
+    #ff7546,
+    #ffd05c,
+    #fff4b1,
+    #ffd05c
+  ) !important;
+
+  background-size: 300% 100% !important;
+
+  animation: energyFlow 3s linear infinite;
+}
+
+@keyframes energyFlow {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+/* CADRES AUDIO ET RÉSEAU */
+
+canvas {
+  border: 1px solid #37e6ff60;
+  box-shadow: 0 0 18px #37e6ff20;
+}
+
+.gauge {
+  filter: drop-shadow(
+    0 0 12px #41ffaa45
+  );
+}
+
+.value,
+.level {
+  text-shadow: 0 0 13px #41ffaa65;
+}
+
+.received {
+  box-shadow: 0 0 6px #41ffaa;
+}
+
+.lost {
+  box-shadow: 0 0 6px #ff526f;
+}
+
+/* CONFORT ET ACCESSIBILITÉ */
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
