@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Call Center 213</title>
+  <style>
+    :root{
+      --bg:#0a0f1f;
+      --bg-soft:#10182c;
+      --card:#121c33;
+      --card-2:#182543;
+      --line:rgba(255,255,255,.08);
+      --text:#f6f8ff;
+      --muted:#aeb8d1;
+      --green:#26d07c;
+      --red:#ff5b6e;
+      --gold:#ffd166;
+      --blue:#67a3ff;
+      --blue2:#8f7cff;
+      --shadow:0 18px 40px rgba(0,0,0,.35);
+      --radius:22px;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(circle at top left, rgba(103,163,255,.20), transparent 28%),
+        radial-gradient(circle at top right, rgba(143,124,255,.16), transparent 26%),
+        linear-gradient(180deg, #09101f 0%, #0d1427 50%, #0a0f1f 100%);
+      color:var(--text);
+      padding:18px;
+    }
+
+    .app{
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:18px 20px;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:rgba(255,255,255,.04);
+      backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo{
+      width:52px;
+      height:52px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      font-size:24px;
+      background:linear-gradient(135deg, rgba(103,163,255,.22), rgba(143,124,255,.22));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .title-wrap h1{
+      font-size:1.35rem;
+      font-weight:800;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .title-wrap p{
+      color:var(--muted);
+      margin-top:4px;
+      font-size:.95rem;
+    }
+
+    .badge{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:#dfe7ff;
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:.88rem;
+      white-space:nowrap;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.3fr .9fr;
+      gap:18px;
+      margin-bottom:18px;
+    }
+
+    .hero-card,
+    .panel,
+    .card{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .hero-card{
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:auto -40px -40px auto;
+      width:220px;
+      height:220px;
+      background:radial-gradient(circle, rgba(103,163,255,.25), transparent 70%);
+      pointer-events:none;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      color:#dde6ff;
+      font-size:.85rem;
+      margin-bottom:16px;
+    }
+
+    .hero-card h2{
+      font-size:2rem;
+      line-height:1.1;
+      margin-bottom:14px;
+    }
+
+    .hero-card p{
+      color:var(--muted);
+      line-height:1.65;
+      font-size:1rem;
+      max-width:700px;
+    }
+
+    .flags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:20px;
+    }
+
+    .flag-pill{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      font-size:.95rem;
+      color:#edf2ff;
+    }
+
+    .side-card{
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .status-box{
+      padding:18px;
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(103,163,255,.12), rgba(143,124,255,.08));
+      border:1px solid rgba(255,255,255,.09);
+    }
+
+    .status-box h3{
+      font-size:1rem;
+      margin-bottom:8px;
+    }
+
+    .status-box p{
+      color:var(--muted);
+      line-height:1.6;
+      font-size:.95rem;
+    }
+
+    .mini-stats{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .mini-stat{
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .mini-stat span{
+      display:block;
+      color:var(--muted);
+      font-size:.82rem;
+      margin-bottom:8px;
+    }
+
+    .mini-stat strong{
+      font-size:1.1rem;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:18px;
+    }
+
+    .panel{
+      padding:24px;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    .section-head h3{
+      font-size:1.2rem;
+    }
+
+    .section-head p{
+      color:var(--muted);
+      font-size:.92rem;
+      margin-top:5px;
+    }
+
+    .live-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 0 8px rgba(38,208,124,.14);
+      flex:0 0 auto;
+    }
+
+    .ext-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-bottom:18px;
+    }
+
+    .ext-card{
+      padding:18px;
+      border-radius:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .ext-card .label{
+      color:var(--muted);
+      font-size:.85rem;
+      margin-bottom:8px;
+    }
+
+    .ext-card .number{
+      font-size:2rem;
+      font-weight:800;
+      margin-bottom:6px;
+    }
+
+    .ext-card .sub{
+      color:#dfe6ff;
+      font-size:.92rem;
+    }
+
+    .toolbar{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-bottom:18px;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+      border-radius:16px;
+      padding:15px 16px;
+      font-weight:700;
+      font-size:.96rem;
+      transition:.18s ease;
+      color:#fff;
+    }
+
+    button:hover{
+      transform:translateY(-1px);
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--blue), var(--blue2));
+      box-shadow:0 12px 24px rgba(103,163,255,.18);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .btn-danger{
+      background:linear-gradient(135deg, #ff637a, #ff4162);
+      box-shadow:0 12px 24px rgba(255,91,110,.18);
+    }
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-bottom:18px;
+    }
+
+    .stat-card{
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .stat-card .k{
+      color:var(--muted);
+      font-size:.85rem;
+      margin-bottom:8px;
+    }
+
+    .stat-card .v{
+      font-size:1.4rem;
+      font-weight:800;
+    }
+
+    .console{
+      background:#09101f;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:16px;
+      min-height:240px;
+    }
+
+    .console-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:10px;
+    }
+
+    .console-title strong{
+      font-size:.95rem;
+    }
+
+    .console pre{
+      white-space:pre-wrap;
+      word-break:break-word;
+      color:#c9d6ff;
+      font-size:.9rem;
+      line-height:1.55;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+
+    .card{
+      padding:18px;
+    }
+
+    .feature-item{
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .feature-item h4{
+      margin-bottom:8px;
+      font-size:1rem;
+    }
+
+    .feature-item p{
+      color:var(--muted);
+      font-size:.93rem;
+      line-height:1.55;
+    }
+
+    .footer-note{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:.88rem;
+      padding:8px;
+    }
+
+    @media (max-width: 980px){
+      .hero,
+      .grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 680px){
+      .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .hero-card h2{
+        font-size:1.6rem;
+      }
+
+      .toolbar,
+      .ext-grid,
+      .stats-grid,
+      .mini-stats{
+        grid-template-columns:1fr;
+      }
+
+      .title-wrap h1{
+        font-size:1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🎧</div>
+        <div class="title-wrap">
+          <h1>Call Center 213 🇩🇿</h1>
+          <p>Audio Workspace · Interface locale · Présentation premium</p>
+        </div>
+      </div>
+      <div class="badge">LAB LOCAL · WEBRTC INTERNE</div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">🌐 Présence multi-pays · communication moderne</div>
+        <h2>Une interface élégante, structurée et prête à évoluer.</h2>
+        <p>
+          Cette base a été pensée pour éviter de tout refaire à chaque fois.
+          Le design est propre dès le départ, avec une identité visuelle plus forte,
+          une présentation internationale et une structure simple à faire évoluer.
+        </p>
+
+        <div class="flags">
+          <div class="flag-pill">🇩🇿 Algérie</div>
+          <div class="flag-pill">🇫🇷 France</div>
+          <div class="flag-pill">🇨🇭 Suisse</div>
+          <div class="flag-pill">🇨🇦 Canada</div>
+          <div class="flag-pill">🇧🇪 Belgique</div>
+          <div class="flag-pill">🇩🇪 Allemagne</div>
+          <div class="flag-pill">🇪🇸 Espagne</div>
+          <div class="flag-pill">🇮🇹 Italie</div>
+        </div>
+      </div>
+
+      <div class="hero-card side-card">
+        <div class="status-box">
+          <h3>Présentation du panel</h3>
+          <p>
+            Un espace de test visuel moderne pour ton laboratoire interne,
+            avec extensions locales, commandes de session et journal technique.
+          </p>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <span>Version</span>
+            <strong>V2.0</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Design</span>
+            <strong>Premium</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Support</span>
+            <strong>Mobile + PC</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Architecture</span>
+            <strong>1 fichier</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <h3>Tableau de bord</h3>
+            <p>Extensions internes et commandes locales</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="live-dot"></div>
+            <span style="color:#dce7ff; font-size:.92rem;">Prêt</span>
+          </div>
+        </div>
+
+        <div class="ext-grid">
+          <div class="ext-card">
+            <div class="label">Émetteur local</div>
+            <div class="number">101</div>
+            <div class="sub">Extension interne</div>
+          </div>
+          <div class="ext-card">
+            <div class="label">Récepteur local</div>
+            <div class="number">102</div>
+            <div class="sub">Extension interne</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn-primary" onclick="startSession()">Démarrer la session</button>
+          <button class="btn-secondary" onclick="listenBack()">Écouter le retour</button>
+          <button class="btn-danger" onclick="hangup()">Raccrocher</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="k">RTP envoyés</div>
+            <div class="v" id="sentStat">0 octet</div>
+          </div>
+          <div class="stat-card">
+            <div class="k">RTP reçus</div>
+            <div class="v" id="recvStat">0 octet</div>
+          </div>
+        </div>
+
+        <div class="console">
+          <div class="console-title">
+            <strong>Journal technique</strong>
+            <span style="font-size:.85rem; color:#97a7d0;">CALL CENTER 213</span>
+          </div>
+          <pre id="log">[SYSTEM] Interface initialisée.
+[SYSTEM] En attente d'une session audio locale.</pre>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="card">
+          <div class="section-head" style="margin-bottom:14px;">
+            <div>
+              <h3>Vision du projet</h3>
+              <p>Une base propre pour la suite</p>
+            </div>
+          </div>
+
+          <div class="feature-item" style="margin-bottom:12px;">
+            <h4>🎨 Design cohérent</h4>
+            <p>
+              Palette sombre, effet premium, composants réutilisables et identité visuelle forte.
+            </p>
+          </div>
+
+          <div class="feature-item" style="margin-bottom:12px;">
+            <h4>📱 Compatible iPhone</h4>
+            <p>
+              Mise en page responsive pour afficher correctement le panel sur mobile et sur ordinateur.
+            </p>
+          </div>
+
+          <div class="feature-item" style="margin-bottom:12px;">
+            <h4>⚙️ Facile à faire évoluer</h4>
+            <p>
+              Tu pourras ensuite ajouter d'autres blocs : authentification, historique, agents, statistiques,
+              sans casser tout le design.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h4>🌍 Présentation internationale</h4>
+            <p>
+              Les drapeaux donnent un rendu plus visuel dès le départ et montrent une ouverture multi-pays.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Call Center 213 · Interface de laboratoire local · Base visuelle V2
+    </div>
+  </div>
+
+  <script>
+    const logEl = document.getElementById("log");
+    const sentStat = document.getElementById("sentStat");
+    const recvStat = document.getElementById("recvStat");
+
+    let started = false;
+    let sentBytes = 0;
+    let recvBytes = 0;
+    let interval = null;
+
+    function addLog(message){
+      const date = new Date();
+      const time = date.toLocaleTimeString();
+      logEl.textContent += `\n[${time}] ${message}`;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function startSession(){
+      if(started){
+        addLog("[INFO] Une session est déjà en cours.");
+        return;
+      }
+      started = true;
+      sentBytes = 0;
+      recvBytes = 0;
+      sentStat.textContent = "0 octet";
+      recvStat.textContent = "0 octet";
+      addLog("[SYSTEM] Démarrage de la session locale...");
+      addLog("[AUDIO] Initialisation WebRTC interne.");
+      addLog("[EXT 101] Connexion vers EXT 102.");
+
+      interval = setInterval(() => {
+        sentBytes += Math.floor(Math.random() * 3000) + 1500;
+        recvBytes += Math.floor(Math.random() * 2800) + 1200;
+        sentStat.textContent = sentBytes.toLocaleString() + " octets";
+        recvStat.textContent = recvBytes.toLocaleString() + " octets";
+      }, 1200);
+    }
+
+    function listenBack(){
+      if(!started){
+        addLog("[WARN] Lance d'abord une session avant d'activer l'écoute.");
+        return;
+      }
+      addLog("[MONITOR] Retour audio activé localement.");
+    }
+
+    function hangup(){
+      if(!started){
+        addLog("[INFO] Aucune session active à raccrocher.");
+        return;
+      }
+      started = false;
+      clearInterval(interval);
+      addLog("[SYSTEM] Session terminée.");
+      addLog("[EXT 101] Raccrochage confirmé.");
+    }
+  </script>
+</body>
+</html>
