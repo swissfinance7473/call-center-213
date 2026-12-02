@@ -28,7 +28,7 @@
         width: calc(100% - 24px);
         max-width: 650px;
         display: grid;
-        grid-template-columns: repeat(5,1fr);
+        grid-template-columns: repeat(6,1fr);
         gap: 5px;
         padding: 9px;
         border-radius: 24px;
@@ -115,11 +115,13 @@
     nav.setAttribute("aria-label","Navigation du laboratoire");
 
     const pages = [
+const pages = [
   ["🏴‍☠️","ACCUEIL","home.html","#ffd05c"],
   ["🐉","PANEL","index.html","#ff6659"],
   ["🍇","AUDIO","audio.html","#bc83ff"],
   ["🍍","RÉSEAU","network.html","#37e6ff"],
-  ["🎧","COMMAND","command.html","#41ffaa"]
+  ["🎧","COMMAND","command.html","#41ffaa"],
+  ["🎓","ACADEMY","academy.html","#ff83db"]
 ];
 
     const current =
