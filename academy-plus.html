@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Grand Line Academy Plus V22</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080d19;
+ color:#fff;
+ font:15px Arial,sans-serif;
+ line-height:1.55;
+}
+
+main{
+ max-width:760px;
+ margin:auto;
+ padding:16px 16px 90px;
+}
+
+header{
+ text-align:center;
+ padding:16px;
+}
+
+h1{
+ font-size:26px;
+ color:#ffd05c;
+}
+
+h2{
+ font-size:20px;
+ color:var(--aura);
+}
+
+.dragon{
+ font-size:64px;
+ filter:drop-shadow(0 0 15px gold);
+ animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-8px)}
+}
+
+.sub{
+ color:#aabbd0;
+ font-size:12px;
+ letter-spacing:1px;
+}
+
+.card{
+ --aura:#bc83ff;
+ background:linear-gradient(145deg,#19243a,#101525);
+ border:1px solid var(--aura);
+ border-radius:20px;
+ padding:17px;
+ margin:20px 0;
+ box-shadow:0 0 18px #bc83ff25;
+}
+
+.green{--aura:#41ffaa}
+.blue{--aura:#37e6ff}
+.gold{--aura:#ffd05c}
+
+button,a.link,select{
+ display:block;
+ width:100%;
+ margin:8px 0;
+ padding:13px;
+ border:1px solid #536078;
+ border-radius:12px;
+ background:#24334c;
+ color:#fff;
+ font-size:16px;
+ text-decoration:none;
+ text-align:center;
+}
+
+button{cursor:pointer}
+button:disabled{opacity:.45}
+
+button.primary{
+ background:#145b49;
+ border-color:#41ffaa;
+}
+
+button.danger{
+ background:#722c3f;
+}
+
+.meter{
+ height:12px;
+ background:#080d19;
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.fill{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#37e6ff,#41ffaa);
+ transition:width .1s;
+}
+
+.metrics{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.metric{
+ background:#080e1b;
+ padding:12px;
+ border-radius:12px;
+ text-align:center;
+}
+
+.metric strong{
+ display:block;
+ font-size:23px;
+ color:#41ffaa;
+}
+
+#avatar{
+ font-size:54px;
+ text-align:center;
+}
+
+#feedback,#audioStatus{
+ min-height:42px;
+ color:#ffd05c;
+}
+
+footer{
+ text-align:center;
+ color:#aabbd0;
+ font-size:12px;
+}
+
+@media(prefers-reduced-motion:reduce){
+ *{
+ animation:none!important;
+ transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+
+<div class="dragon">🐉</div>
+
+<h1>🇩🇿 CALL CENTER 213</h1>
+
+<div class="sub">
+ GRAND LINE ACADEMY PLUS • V19–V22
+</div>
+
+<p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧</p>
+
+</header>
+
+<section class="card">
+
+<h2>🛡️ V19 — SCÉNARIOS INTERACTIFS</h2>
+
+<p id="question"></p>
+
+<div id="answers"></div>
+
+<p id="feedback" role="status"></p>
+
+<button id="next" disabled>
+ MISSION SUIVANTE →
+</button>
+
+</section>
+
+<section class="card green">
+
+<h2>🎙️ V20 — AUDIO DIAGNOSTIC</h2>
+
+<p>
+ Mesure locale du microphone,
+ sans diffusion ni enregistrement.
+</p>
+
+<button id="start" class="primary">
+ ACTIVER LE MICRO
+</button>
+
+<button id="stop" class="danger" disabled>
+ ARRÊTER LE MICRO
+</button>
+
+<div class="metrics">
+
+<div class="metric">
+ Niveau RMS
+ <strong id="rms">—</strong>
+ dBFS
+</div>
+
+<div class="metric">
+ Crête du bloc
+ <strong id="peak">—</strong>
+ dBFS
+</div>
+
+</div>
+
+<div class="meter">
+ <div class="fill" id="audioBar"></div>
+</div>
+
+<p id="audioStatus" role="status">
+ Micro inactif.
+</p>
+
+</section>
+
+<section class="card blue">
+
+<h2>📊 V21 — STATISTIQUES LOCALES</h2>
+
+<div class="metrics">
+
+<div class="metric">
+ Réponses
+ <strong id="attempts">0</strong>
+</div>
+
+<div class="metric">
+ Bonnes réponses
+ <strong id="correct">0</strong>
+</div>
+
+<div class="metric">
+ Réussite
+ <strong id="rate">—</strong>
+</div>
+
+<div class="metric">
+ Expérience
+ <strong id="xp">0</strong>
+ XP
+</div>
+
+</div>
+
+<button id="reset">
+ RÉINITIALISER LES STATISTIQUES
+</button>
+
+</section>
+
+<section class="card gold">
+
+<h2>🏴‍☠️ V22 — AVATAR DE FORMATION</h2>
+
+<div id="avatar">🐉</div>
+
+<label for="profile">
+ Ton personnage local :
+</label>
+
+<select id="profile">
+
+<option value="dragon">
+ Dragon 🐉
+</option>
+
+<option value="fire">
+ Flamme 🔥
+</option>
+
+<option value="storm">
+ Tempête ⚡
+</option>
+
+<option value="ocean">
+ Océan 🌊
+</option>
+
+</select>
+
+<p class="sub">
+ Avatar local, sans effet sur les
+ communications ou l'identité
+ d'un appelant.
+</p>
+
+</section>
+
+<a class="link" href="./lab.html">
+ ⚡ CONTROL CENTER
+</a>
+
+<a class="link" href="./messenger.html">
+ 💬 MESSENGER
+</a>
+
+<a class="link" href="./simulation.html">
+ 🧪 SIMULATION LAB
+</a>
+
+<footer>
+ GRAND LINE<br>
+ EXPLORE · LEARN · MASTER<br>
+ Tests et données locales uniquement.
+</footer>
+
+</main>
+
+<script>
+
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const key="cc213-academy-plus-v22";
+
+const avatars={
+ dragon:"🐉",
+ fire:"🔥",
+ storm:"⚡",
+ ocean:"🌊"
+};
+
+let data={
+ attempts:0,
+ correct:0,
+ profile:"dragon"
+};
+
+try{
+
+ const d=JSON.parse(
+  localStorage.getItem(key)||"null"
+ );
+
+ if(d &&
+ Number.isSafeInteger(d.attempts) &&
+ Number.isSafeInteger(d.correct) &&
+ d.correct>=0 &&
+ d.attempts>=d.correct){
+
+  data={
+   attempts:d.attempts,
+   correct:d.correct,
+   profile:Object.hasOwn(avatars,d.profile)
+   ?d.profile:"dragon"
+  };
+
+ }
+
+}catch(e){}
+
+function save(){
+
+ try{
+  localStorage.setItem(
+   key,JSON.stringify(data)
+  );
+ }catch(e){}
+
+}
+
+function stats(){
+
+ $("attempts").textContent=data.attempts;
+
+ $("correct").textContent=data.correct;
+
+ $("rate").textContent=
+  data.attempts
+  ?Math.round(
+   100*data.correct/data.attempts
+  )+" %"
+  :"—";
+
+ $("xp").textContent=data.correct*100;
+
+}
+
+const quiz=[
+
+{
+ q:"Un numéro affiché ressemble au tien. Est-ce une preuve d'identité ?",
+ a:["Oui","Non"],
+ ok:1,
+ why:"Le numéro présenté ne suffit pas à authentifier un appelant."
+},
+
+{
+ q:"Un interlocuteur demande un code bancaire confidentiel. Que faire ?",
+ a:[
+  "Le communiquer",
+  "Refuser et contacter la banque par un canal officiel"
+ ],
+ ok:1,
+ why:"Ne communique jamais un code confidentiel à un appelant."
+},
+
+{
+ q:"Le son est saturé lors d'un test micro. Que vérifier ?",
+ a:[
+  "Le niveau sonore et la distance du micro",
+  "Le nom de l'avatar"
+ ],
+ ok:0,
+ why:"Un signal trop fort peut saturer le microphone."
+},
+
+{
+ q:"Avant de tester le micro d'un autre participant ?",
+ a:[
+  "Obtenir son consentement",
+  "Activer son micro à son insu"
+ ],
+ ok:0,
+ why:"Chaque participant doit autoriser son propre microphone."
+}
+
+];
+
+let index=0;
+let answered=false;
+
+function question(){
+
+ answered=false;
+
+ const item=quiz[index];
+
+ $("question").textContent=
+  (index+1)+" / "+quiz.length+
+  " — "+item.q;
+
+ $("feedback").textContent="";
+
+ $("answers").replaceChildren();
+
+ $("next").disabled=true;
+
+ item.a.forEach((text,i)=>{
+
+  const b=document.createElement("button");
+
+  b.textContent=text;
+
+  b.onclick=()=>answer(i);
+
+  $("answers").appendChild(b);
+
+ });
+
+}
+
+function answer(i){
+
+ if(answered)return;
+
+ answered=true;
+
+ const item=quiz[index];
+
+ const good=i===item.ok;
+
+ data.attempts++;
+
+ if(good)data.correct++;
+
+ save();
+
+ stats();
+
+ $("feedback").textContent=
+  (good?"✅ Correct ! ":"❌ À retenir : ")
+  +item.why;
+
+ Array.from($("answers").children)
+ .forEach(b=>b.disabled=true);
+
+ $("next").disabled=false;
+
+}
+
+$("next").onclick=()=>{
+
+ index=(index+1)%quiz.length;
+
+ question();
+
+};
+
+$("reset").onclick=()=>{
+
+ if(confirm("Effacer les statistiques locales ?")){
+
+  data.attempts=0;
+
+  data.correct=0;
+
+  save();
+
+  stats();
+
+  question();
+
+ }
+
+};
+
+$("profile").value=data.profile;
+
+$("avatar").textContent=avatars[data.profile];
+
+$("profile").onchange=()=>{
+
+ data.profile=$("profile").value;
+
+ $("avatar").textContent=
+  avatars[data.profile];
+
+ save();
+
+};
+
+let stream=null;
+let ctx=null;
+let source=null;
+let analyser=null;
+let frame=0;
+let generation=0;
+
+function stopMic(){
+
+ generation++;
+
+ cancelAnimationFrame(frame);
+
+ frame=0;
+
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+ }
+
+ if(source)source.disconnect();
+
+ if(ctx)ctx.close().catch(()=>{});
+
+ stream=ctx=source=analyser=null;
+
+ $("start").disabled=false;
+
+ $("stop").disabled=true;
+
+ $("rms").textContent="—";
+
+ $("peak").textContent="—";
+
+ $("audioBar").style.width="0%";
+
+ $("audioStatus").textContent="Micro inactif.";
+
+}
+
+$("stop").onclick=stopMic;
+
+$("start").onclick=async()=>{
+
+ const token=++generation;
+
+ $("start").disabled=true;
+
+ $("stop").disabled=false;
+
+ $("audioStatus").textContent=
+  "Autorise le microphone…";
+
+ try{
+
+  const AudioCtx=
+   window.AudioContext||
+   window.webkitAudioContext;
+
+  if(!AudioCtx||!navigator.mediaDevices){
+
+   throw Error(
+    "Navigateur ou contexte HTTPS incompatible"
+   );
+
+  }
+
+  ctx=new AudioCtx();
+
+  await ctx.resume();
+
+  if(token!==generation)return;
+
+  const input=
+   await navigator.mediaDevices.getUserMedia({
+
+    audio:true,
+    video:false
+
+   });
+
+  if(token!==generation){
+
+   input.getTracks().forEach(t=>t.stop());
+
+   return;
+
+  }
+
+  stream=input;
+
+  source=ctx.createMediaStreamSource(stream);
+
+  analyser=ctx.createAnalyser();
+
+  analyser.fftSize=2048;
+
+  source.connect(analyser);
+
+  const buffer=new Float32Array(
+   analyser.fftSize
+  );
+
+  function draw(){
+
+   if(token!==generation)return;
+
+   analyser.getFloatTimeDomainData(buffer);
+
+   let sum=0;
+   let peak=0;
+
+   for(const x of buffer){
+
+    sum+=x*x;
+
+    peak=Math.max(peak,Math.abs(x));
+
+   }
+
+   const rms=Math.sqrt(sum/buffer.length);
+
+   const db=x=>x>0
+   ?Math.max(-100,20*Math.log10(x)).toFixed(1)
+   :"−∞";
+
+   $("rms").textContent=db(rms);
+
+   $("peak").textContent=db(peak);
+
+   $("audioBar").style.width=
+    (Math.min(1,rms*3)*100)+"%";
+
+   $("audioStatus").textContent=
+
+    peak>=.98
+    ?"⚠️ Crête proche de la saturation"
+
+    :rms<.005
+    ?"Signal très faible ou silence"
+
+    :"🎙️ Signal détecté";
+
+   frame=requestAnimationFrame(draw);
+
+  }
+
+  draw();
+
+ }catch(e){
+
+  if(token===generation){
+
+   stopMic();
+
+   $("audioStatus").textContent=
+    "Micro indisponible : "+e.message;
+
+  }
+
+ }
+
+};
+
+window.addEventListener("pagehide",stopMic);
+
+question();
+
+stats();
+
+</script>
+
+</body>
+</html>
