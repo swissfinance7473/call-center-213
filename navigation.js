@@ -5,7 +5,7 @@
 
   const theme = document.createElement("link");
   theme.rel = "stylesheet";
-  theme.href = "./theme.css?v=7";
+  theme.href = "./theme.css?v=8";
   document.head.appendChild(theme);
 
   function createNavigation() {
