@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CALL CENTER 213 - Network Center</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:20px;
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  background:radial-gradient(circle at top right,#19334e,#080d17 65%);
+  color:white;
+}
+
+.container{
+  max-width:850px;
+  margin:auto;
+}
+
+h1{font-size:26px;margin:12px 0}
+h2{font-size:19px}
+
+.subtitle{
+  color:#90a4bf;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.card{
+  background:#101a29;
+  border:1px solid #29394e;
+  border-radius:22px;
+  padding:20px;
+  margin:18px 0;
+  box-shadow:0 12px 35px #0005;
+}
+
+.online{
+  color:#35dc95;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.stat{
+  padding:16px;
+  background:#080f1c;
+  border-radius:15px;
+}
+
+.value{
+  font-size:25px;
+  font-weight:bold;
+  color:#35dc95;
+  margin-top:8px;
+}
+
+button,select{
+  width:100%;
+  padding:15px;
+  margin:7px 0;
+  border:1px solid #314763;
+  border-radius:12px;
+  background:#192b42;
+  color:white;
+  font-size:15px;
+}
+
+.green{background:#117c56}
+.red{background:#802d40}
+
+button:disabled{opacity:.45}
+
+input[type=range]{
+  width:100%;
+  accent-color:#35dc95;
+  margin:12px 0 25px;
+}
+
+.control{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.gauge{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  margin:25px auto;
+  background:conic-gradient(#35dc95 100%,#26364b 0);
+  display:grid;
+  place-items:center;
+}
+
+.gauge-inner{
+  width:138px;
+  height:138px;
+  background:#101a29;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+#score{
+  font-size:40px;
+  font-weight:bold;
+}
+
+#quality{
+  text-align:center;
+  font-size:15px;
+  font-weight:bold;
+}
+
+.packets{
+  display:grid;
+  grid-template-columns:repeat(20,1fr);
+  gap:4px;
+  margin:20px 0;
+}
+
+.packet{
+  height:12px;
+  border-radius:3px;
+  background:#26364b;
+}
+
+.received{background:#35dc95}
+.lost{background:#ff526f}
+
+#logs{
+  background:#080f1c;
+  border-radius:12px;
+  padding:15px;
+  height:190px;
+  overflow:auto;
+  font-family:monospace;
+  color:#35dc95;
+  font-size:11px;
+  line-height:1.9;
+}
+
+a{
+  color:#67a3ff;
+  text-decoration:none;
+}
+
+footer{
+  text-align:center;
+  font-size:11px;
+  color:#90a4bf;
+  line-height:2;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="online">● NETWORK LAB V4.0</div>
+  <h1>🇩🇿 CALL CENTER 213</h1>
+  <div class="subtitle">
+    INTERNATIONAL NETWORK CONTROL CENTER
+  </div>
+
+  <p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧 🇩🇪 🇺🇸</p>
+
+  <a href="./index.html">🏠 Dashboard</a>
+  &nbsp; | &nbsp;
+  <a href="./audio.html">🎵 Audio Studio</a>
+</header>
+
+<section class="card">
+  <div class="online">NETWORK PERFORMANCE</div>
+  <h2>📡 Qualité du réseau simulé</h2>
+
+  <div class="gauge" id="gauge">
+    <div class="gauge-inner">
+      <span id="score">100%</span>
+      <span class="subtitle">NETWORK SCORE</span>
+    </div>
+  </div>
+
+  <div id="quality">EXCELLENTE</div>
+</section>
+
+<section class="card">
+  <h2>🌐 Profil de connexion</h2>
+
+  <select id="profile">
+    <option value="fiber">⚡ Fibre optique</option>
+    <option value="5g">📶 Réseau 5G</option>
+    <option value="4g">📱 Réseau 4G</option>
+    <option value="unstable">⚠️ Réseau instable</option>
+    <option value="custom">⚙️ Personnalisé</option>
+  </select>
+
+  <div class="control">
+    <b>Latence</b>
+    <span id="latencyValue">10 ms</span>
+  </div>
+  <input type="range" id="latency"
+    min="0" max="500" value="10">
+
+  <div class="control">
+    <b>Pertes de paquets</b>
+    <span id="lossValue">0 %</span>
+  </div>
+  <input type="range" id="loss"
+    min="0" max="30" value="0">
+
+  <div class="control">
+    <b>Jitter</b>
+    <span id="jitterValue">2 ms</span>
+  </div>
+  <input type="range" id="jitter"
+    min="0" max="100" value="2">
+</section>
+
+<section class="card">
+  <div class="online">PACKET SIMULATOR</div>
+  <h2>📊 Transmission numérique</h2>
+
+  <div class="packets" id="packets"></div>
+
+  <div class="grid">
+    <div class="stat">
+      <div class="subtitle">ENVOYÉS</div>
+      <div class="value" id="sent">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="subtitle">REÇUS</div>
+      <div class="value" id="received">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="subtitle">PERDUS</div>
+      <div class="value" id="lost"
+        style="color:#ff526f">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="subtitle">PERTES OBSERVÉES</div>
+      <div class="value" id="observed">0%</div>
+    </div>
+  </div>
+
+  <button class="green" id="start">
+    ▶ LANCER LA SIMULATION
+  </button>
+
+  <button class="red" id="stop" disabled>
+    ■ ARRÊTER LA SIMULATION
+  </button>
+
+  <button id="reset">
+    ↻ RÉINITIALISER
+  </button>
+</section>
+
+<section class="card">
+  <h2>🖥️ Journal technique</h2>
+  <div id="logs"></div>
+  <button id="clear">Effacer le journal</button>
+</section>
+
+<footer>
+  CALL CENTER 213 🇩🇿<br>
+  NETWORK RESEARCH & SIMULATION LAB<br>
+  Simulation locale — Aucun trafic réseau réel
+</footer>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let timer = null;
+let sent = 0;
+let received = 0;
+let lost = 0;
+let cursor = 0;
+
+const profiles = {
+  fiber:[10,0,2],
+  "5g":[25,1,5],
+  "4g":[65,2,15],
+  unstable:[260,18,65]
+};
+
+for(let i=0;i<100;i++){
+  const packet = document.createElement("div");
+  packet.className = "packet";
+  $("packets").appendChild(packet);
+}
+
+function log(message){
+  const line = document.createElement("div");
+
+  line.textContent =
+    "["+new Date().toLocaleTimeString("fr-FR")+"] "+message;
+
+  $("logs").appendChild(line);
+
+  while($("logs").children.length>100){
+    $("logs").firstChild.remove();
+  }
+
+  $("logs").scrollTop = $("logs").scrollHeight;
+}
+
+function updateQuality(){
+  const latency = Number($("latency").value);
+  const loss = Number($("loss").value);
+  const jitter = Number($("jitter").value);
+
+  $("latencyValue").textContent = latency+" ms";
+  $("lossValue").textContent = loss+" %";
+  $("jitterValue").textContent = jitter+" ms";
+
+  const score = Math.max(0,Math.round(
+    100
+    -loss*4
+    -Math.max(0,latency-50)*0.18
+    -jitter*0.55
+  ));
+
+  let color = "#35dc95";
+  let quality = "EXCELLENTE";
+
+  if(score<80){
+    color = "#f5bb45";
+    quality = "DÉGRADÉE";
+  }
+
+  if(score<50){
+    color = "#ff526f";
+    quality = "MAUVAISE";
+  }
+
+  $("score").textContent = score+"%";
+  $("score").style.color = color;
+
+  $("quality").textContent = quality;
+  $("quality").style.color = color;
+
+  $("gauge").style.background =
+    "conic-gradient("+color+" "+score+
+    "%,#26364b 0)";
+}
+
+$("profile").onchange = ()=>{
+  const profile = profiles[$("profile").value];
+
+  if(!profile)return;
+
+  $("latency").value = profile[0];
+  $("loss").value = profile[1];
+  $("jitter").value = profile[2];
+
+  updateQuality();
+
+  log("Profil simulé : "+
+      $("profile").selectedOptions[0].textContent);
+};
+
+["latency","loss","jitter"].forEach(id=>{
+  $(id).oninput = ()=>{
+    $("profile").value = "custom";
+    updateQuality();
+  };
+});
+
+function updateStats(){
+  $("sent").textContent = sent;
+  $("received").textContent = received;
+  $("lost").textContent = lost;
+
+  $("observed").textContent =
+    (sent ? lost/sent*100 : 0).toFixed(1)+"%";
+}
+
+function simulatePacket(){
+  const probability = Number($("loss").value)/100;
+  const isLost = Math.random()<probability;
+
+  sent++;
+
+  const packet = $("packets").children[cursor];
+
+  if(isLost){
+    lost++;
+    packet.className = "packet lost";
+    log("Paquet simulé #"+sent+" perdu");
+  }else{
+    received++;
+    packet.className = "packet received";
+  }
+
+  cursor = (cursor+1)%100;
+
+  updateStats();
+
+  if(sent%50===0){
+    log("Bilan : "+received+" reçus / "+lost+" perdus");
+  }
+}
+
+function start(){
+  if(timer!==null)return;
+
+  timer = setInterval(simulatePacket,100);
+
+  $("start").disabled = true;
+  $("stop").disabled = false;
+
+  log("Simulation locale démarrée");
+}
+
+function stop(){
+  if(timer===null)return;
+
+  clearInterval(timer);
+  timer = null;
+
+  $("start").disabled = false;
+  $("stop").disabled = true;
+
+  log("Simulation arrêtée");
+}
+
+function reset(){
+  stop();
+
+  sent = 0;
+  received = 0;
+  lost = 0;
+  cursor = 0;
+
+  Array.from($("packets").children).forEach(packet=>{
+    packet.className = "packet";
+  });
+
+  $("profile").value = "fiber";
+  $("latency").value = 10;
+  $("loss").value = 0;
+  $("jitter").value = 2;
+
+  updateStats();
+  updateQuality();
+
+  log("Compteurs réinitialisés");
+}
+
+$("start").onclick = start;
+$("stop").onclick = stop;
+$("reset").onclick = reset;
+
+$("clear").onclick = ()=>{
+  $("logs").textContent = "";
+};
+
+window.addEventListener("pagehide",stop);
+
+updateQuality();
+updateStats();
+
+log("CALL CENTER 213 - Network Lab initialisé");
+log("Mode simulation locale disponible");
+</script>
+
+</body>
+</html>
