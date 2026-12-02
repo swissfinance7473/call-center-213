@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CALL CENTER 213 - Control Center</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:20px;
+ color:white;
+ background:#080b17;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+
+.container{
+ max-width:750px;
+ margin:auto;
+}
+
+h1{
+ color:#ffd05c;
+ font-size:28px;
+ text-shadow:0 0 20px #ffd05c80;
+}
+
+.subtitle{
+ color:#9baac5;
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+.dragon{
+ font-size:80px;
+ animation:float 3s infinite;
+ filter:drop-shadow(0 0 20px gold);
+}
+
+@keyframes float{
+ 50%{transform:translateY(-10px)}
+}
+
+.card{
+ margin:24px 0;
+ padding:22px;
+ border:1px solid var(--aura);
+ border-radius:24px;
+ background:linear-gradient(145deg,#182035,#0b1020);
+ box-shadow:0 0 22px var(--aura);
+}
+
+.card h2{
+ color:var(--aura);
+}
+
+.avatar{
+ font-size:50px;
+}
+
+p{
+ line-height:1.6;
+}
+
+a,button{
+ display:block;
+ width:100%;
+ padding:17px;
+ margin:12px 0;
+ border:1px solid var(--aura,#52627e);
+ border-radius:14px;
+ background:#202b40;
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.progress{
+ height:12px;
+ background:#080b17;
+ border-radius:20px;
+ overflow:hidden;
+ margin:20px 0;
+}
+
+#bar{
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#37e6ff,#41ffaa);
+ transition:width .5s;
+}
+
+.check{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:13px 0;
+ text-align:left;
+ border-bottom:1px solid #ffffff15;
+}
+
+input{
+ accent-color:#41ffaa;
+ width:22px;
+ height:22px;
+}
+
+.status{
+ color:#41ffaa;
+ font-size:12px;
+ letter-spacing:2px;
+ animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+ 50%{opacity:.5}
+}
+
+footer{
+ padding:25px 0;
+ color:#8498b5;
+ font-size:11px;
+ line-height:2;
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="status">
+ ● GRAND LINE SYSTEM
+</div>
+
+<div class="dragon">🐉</div>
+
+<h1>🇩🇿 CALL CENTER 213</h1>
+
+<div class="subtitle">
+ CONTROL CENTER V17.0
+</div>
+
+<p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧 🇩🇪 🇺🇸</p>
+
+<section class="card" style="--aura:#41ffaa">
+
+<div class="avatar">🎧</div>
+
+<h2>REAL CONNECT</h2>
+
+<p>Laboratoire de communication audio.</p>
+
+<p>
+ 🎙️ Microphone réel<br>
+ 🔊 Communication entre navigateurs<br>
+ 🔐 Sessions privées<br>
+ 📡 Tests de connexion locale
+</p>
+
+<a href="./webrtc.html">
+ 🚀 OUVRIR REAL CONNECT
+</a>
+
+<a href="./voicelab.html">
+ 🎙️ DIAGNOSTIC MICROPHONE
+</a>
+
+</section>
+
+<section class="card" style="--aura:#bc83ff">
+
+<div class="avatar">⚡</div>
+
+<h2>SIMULATION LAB</h2>
+
+<p>Laboratoire pédagogique virtuel.</p>
+
+<p>
+ 📞 Simulation normale<br>
+ 🎭 Identités fictives<br>
+ 🛡️ Sensibilisation aux usurpations<br>
+ 🖥️ Journal des expériences
+</p>
+
+<a href="./simulation.html">
+ 🧪 OUVRIR SIMULATION LAB
+</a>
+
+<a href="./network.html">
+ 📡 NETWORK LAB
+</a>
+
+</section>
+
+<section class="card" style="--aura:#ffd05c">
+
+<h2>🏆 GRAND LINE PROGRESSION</h2>
+
+<div id="score">0 / 6 missions</div>
+
+<div class="progress">
+ <div id="bar"></div>
+</div>
+
+<label class="check">
+ <input type="checkbox" class="mission">
+ Microphone testé
+</label>
+
+<label class="check">
+ <input type="checkbox" class="mission">
+ Connexion WebRTC établie
+</label>
+
+<label class="check">
+ <input type="checkbox" class="mission">
+ Audio testé dans les deux sens
+</label>
+
+<label class="check">
+ <input type="checkbox" class="mission">
+ Simulation normale validée
+</label>
+
+<label class="check">
+ <input type="checkbox" class="mission">
+ Simulation fictive validée
+</label>
+
+<label class="check">
+ <input type="checkbox" class="mission">
+ Risques d'usurpation compris
+</label>
+
+<button onclick="resetProgress()">
+ ↻ RÉINITIALISER
+</button>
+
+</section>
+
+<a href="./home.html">
+ 🏴‍☠️ RETOUR AU QUARTIER GÉNÉRAL
+</a>
+
+<footer>
+ 🇩🇿 CALL CENTER 213<br>
+ GRAND LINE TECHNOLOGY V17.0<br>
+ EXPLORE · LEARN · MASTER<br>
+ 🐉 NEVER GIVE UP
+</footer>
+
+</div>
+
+<script>
+
+const missions=[
+ ...document.querySelectorAll(".mission")
+];
+
+const key="cc213-lab-v17";
+
+try{
+
+ const saved=JSON.parse(
+  localStorage.getItem(key)||"[]"
+ );
+
+ missions.forEach((item,i)=>{
+  item.checked=saved[i]===true;
+ });
+
+}catch(e){}
+
+function update(){
+
+ const values=missions.map(
+  item=>item.checked
+ );
+
+ const total=values.filter(Boolean).length;
+
+ document.getElementById("score").textContent=
+  total+" / 6 missions • "+(total*100)+" XP";
+
+ document.getElementById("bar").style.width=
+  (total/6*100)+"%";
+
+ try{
+  localStorage.setItem(
+   key,JSON.stringify(values)
+  );
+ }catch(e){}
+
+}
+
+function resetProgress(){
+
+ missions.forEach(item=>{
+  item.checked=false;
+ });
+
+ update();
+
+}
+
+missions.forEach(item=>{
+ item.addEventListener("change",update);
+});
+
+update();
+
+</script>
+
+<script src="./navigation.js"></script>
+
+</body>
+</html>
