@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Grand Line Share V23</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080d19;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+
+main{
+ max-width:650px;
+ margin:auto;
+ padding:20px;
+}
+
+h1{color:#ffd05c}
+
+.dragon{
+ font-size:75px;
+ filter:drop-shadow(0 0 20px gold);
+ animation:float 3s infinite;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-9px)}
+}
+
+.card{
+ padding:20px;
+ margin:20px 0;
+ background:#141c30;
+ border:1px solid #37e6ff;
+ border-radius:22px;
+ box-shadow:0 0 20px #37e6ff30;
+}
+
+button,select,input,a{
+ display:block;
+ width:100%;
+ padding:15px;
+ margin:10px 0;
+ background:#24334c;
+ color:white;
+ border:1px solid #536078;
+ border-radius:12px;
+ font-size:16px;
+ text-decoration:none;
+}
+
+button{cursor:pointer}
+
+.green{
+ background:#126c50;
+ border-color:#41ffaa;
+}
+
+#received{
+ font-size:22px;
+ color:#41ffaa;
+ padding:20px;
+ line-height:1.6;
+}
+
+small{
+ color:#aabbd0;
+ line-height:1.7;
+}
+
+footer{
+ color:#8498b5;
+ padding:25px;
+ font-size:12px;
+}
+
+@media(prefers-reduced-motion:reduce){
+ .dragon{animation:none}
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<div class="dragon">🐉</div>
+
+<h1>🇩🇿 GRAND LINE SHARE</h1>
+
+<small>
+ V23.0 — REMOTE MESSAGE LAB
+</small>
+
+<p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧</p>
+
+<section class="card" id="receiver" hidden>
+
+<h2>📨 MESSAGE DE TEST REÇU</h2>
+
+<div id="received"></div>
+
+<small>
+ Message de démonstration transmis
+ par un lien web.
+</small>
+
+</section>
+
+<section class="card">
+
+<h2>🌍 Créer une invitation</h2>
+
+<select id="message">
+
+<option value="hello">
+ 👋 Bienvenue sur Grand Line !
+</option>
+
+<option value="test">
+ 🐉 Test de connexion à distance
+</option>
+
+<option value="love">
+ ❤️ Coucou, tu reçois mon message ?
+</option>
+
+</select>
+
+<button class="green" id="generate">
+ ⚡ GÉNÉRER MON LIEN
+</button>
+
+<input id="link" readonly
+placeholder="Ton lien apparaîtra ici">
+
+<button id="copy">
+ 📋 COPIER LE LIEN
+</button>
+
+<button id="share">
+ 📤 PARTAGER L'INVITATION
+</button>
+
+<p id="status" role="status"></p>
+
+</section>
+
+<a href="./messenger.html">
+ 💬 GRAND LINE MESSENGER
+</a>
+
+<a href="./lab.html">
+ ⚡ CONTROL CENTER
+</a>
+
+<footer>
+ GRAND LINE TECHNOLOGY V23<br>
+ 🐉 EXPLORE · LEARN · MASTER
+</footer>
+
+</main>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const messages=new Map([
+ ["hello","👋 Salut, bienvenue sur Grand Line !"],
+ ["test","🐉 Test de connexion à distance"],
+ ["love","❤️ Coucou, tu reçois mon message ?"]
+]);
+
+const demo=new URLSearchParams(
+ location.search
+).get("demo");
+
+if(messages.has(demo)){
+
+ $("receiver").hidden=false;
+
+ $("received").textContent=
+  messages.get(demo);
+
+}
+
+function generate(){
+
+ const url=new URL(location.href);
+
+ url.search="";
+ url.hash="";
+
+ url.searchParams.set(
+  "demo",$("message").value
+ );
+
+ $("link").value=url.href;
+
+ $("status").textContent=
+  "✅ Lien de test prêt";
+
+ return url.href;
+
+}
+
+$("generate").onclick=generate;
+
+$("copy").onclick=async()=>{
+
+ const link=generate();
+
+ try{
+
+  await navigator.clipboard.writeText(link);
+
+  $("status").textContent=
+   "✅ Lien copié";
+
+ }catch(e){
+
+  $("link").select();
+
+  $("status").textContent=
+   "Sélectionne et copie le lien manuellement.";
+
+ }
+
+};
+
+$("share").onclick=async()=>{
+
+ const url=generate();
+
+ if(navigator.share){
+
+  try{
+
+   await navigator.share({
+    title:"Grand Line - Test",
+    url:url
+   });
+
+  }catch(e){
+
+   $("status").textContent=
+    "Partage fermé ou indisponible.";
+
+  }
+
+ }else{
+
+  $("status").textContent=
+   "Utilise le bouton COPIER LE LIEN.";
+
+ }
+
+};
+
+</script>
+</body>
+</html>
