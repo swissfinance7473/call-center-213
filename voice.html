@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CALL CENTER 213 - Voice Lab</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:18px;
+ background:#080d19;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+.container{
+ max-width:500px;
+ margin:auto;
+ text-align:center;
+}
+
+h1{
+ color:#ffd05c;
+ font-size:26px;
+}
+
+.dragon{
+ font-size:65px;
+ animation:float 3s infinite;
+ filter:drop-shadow(0 0 15px #ffd05c);
+}
+
+@keyframes float{
+ 50%{transform:translateY(-8px)}
+}
+
+.card{
+ padding:20px;
+ margin:18px 0;
+ background:#141c30;
+ border:1px solid #bc83ff;
+ border-radius:20px;
+}
+
+.screen{
+ padding:20px;
+ background:#070e1c;
+ border:1px solid #37e6ff;
+ border-radius:15px;
+}
+
+#number{
+ font-size:38px;
+ color:#41ffaa;
+ font-weight:bold;
+}
+
+#clock{
+ font-size:25px;
+ margin:15px;
+}
+
+.keys{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin:18px 0;
+}
+
+button{
+ padding:15px;
+ color:white;
+ background:#25344e;
+ border:1px solid #68529c;
+ border-radius:14px;
+ font-size:18px;
+ font-weight:bold;
+}
+
+.keys button{
+ font-size:27px;
+}
+
+.action{
+ width:100%;
+ margin:6px 0;
+ font-size:14px;
+}
+
+.green{background:#126c50}
+.red{background:#802d40}
+.gold{background:#846126}
+
+button:disabled{opacity:.35}
+
+#status{
+ color:#37e6ff;
+ font-size:13px;
+ margin:14px;
+}
+
+small{
+ color:#9eafca;
+ line-height:1.8;
+}
+
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="dragon">🐉🎧</div>
+
+<h1>🇩🇿 CALL CENTER 213</h1>
+
+<small>GRAND LINE VOICE LAB V12.0</small>
+
+<p>🇩🇿 🇫🇷 🇨🇭 🇨🇦 🇧🇪 🇬🇧</p>
+
+<section class="card">
+
+<h2>📞 Voice Test Center</h2>
+
+<div class="screen">
+
+ <div id="number">---</div>
+
+ <div id="status">
+  Extension virtuelle 101 ou 102
+ </div>
+
+ <div id="clock">00:00</div>
+
+</div>
+
+<div class="keys" id="keys"></div>
+
+<button class="action green" id="start"
+onclick="startTest()">
+ 📞 TESTER
+</button>
+
+<button class="action gold" id="pause"
+onclick="holdTest()" disabled>
+ ⏸ PAUSE
+</button>
+
+<button class="action red" id="stop"
+onclick="stopTest()" disabled>
+ ■ TERMINER
+</button>
+
+<button class="action"
+onclick="clearNumber()">
+ ⌫ EFFACER
+</button>
+
+</section>
+
+<section class="card">
+
+<h3>🎧 Extensions disponibles</h3>
+
+<p>🐉 DRAGON — 101</p>
+<p>🔥 ACE — 102</p>
+
+<small>
+ Extensions fictives de formation.
+ Aucun appel vers le réseau téléphonique.
+</small>
+
+</section>
+
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let number="";
+let active=false;
+let paused=false;
+let seconds=0;
+let timer=null;
+
+"123456789*0#".split("").forEach(key=>{
+
+ const button=document.createElement("button");
+
+ button.textContent=key;
+
+ button.onclick=()=>{
+
+  if(active || number.length>=3)return;
+
+  number+=key;
+
+  $("number").textContent=number;
+ };
+
+ $("keys").appendChild(button);
+
+});
+
+function startTest(){
+
+ if(active)return;
+
+ if(!["101","102"].includes(number)){
+
+  $("status").textContent=
+   "Choisis une extension 101 ou 102";
+
+  return;
+ }
+
+ active=true;
+ paused=false;
+ seconds=0;
+
+ $("clock").textContent="00:00";
+
+ $("status").textContent=
+  "● SESSION SIMULÉE ACTIVE";
+
+ $("start").disabled=true;
+ $("pause").disabled=false;
+ $("stop").disabled=false;
+
+ timer=setInterval(()=>{
+
+  if(paused)return;
+
+  seconds++;
+
+  const m=String(
+   Math.floor(seconds/60)
+  ).padStart(2,"0");
+
+  const s=String(
+   seconds%60
+  ).padStart(2,"0");
+
+  $("clock").textContent=m+":"+s;
+
+ },1000);
+
+}
+
+function holdTest(){
+
+ if(!active)return;
+
+ paused=!paused;
+
+ $("status").textContent=paused
+  ?"● SESSION EN PAUSE"
+  :"● SESSION SIMULÉE ACTIVE";
+
+ $("pause").textContent=paused
+  ?"▶ REPRENDRE"
+  :"⏸ PAUSE";
+
+}
+
+function stopTest(){
+
+ clearInterval(timer);
+
+ timer=null;
+ active=false;
+ paused=false;
+
+ $("status").textContent=
+  "✓ EXERCICE TERMINÉ";
+
+ $("start").disabled=false;
+ $("pause").disabled=true;
+ $("stop").disabled=true;
+
+ $("pause").textContent="⏸ PAUSE";
+
+}
+
+function clearNumber(){
+
+ if(active)return;
+
+ number="";
+
+ $("number").textContent="---";
+ $("clock").textContent="00:00";
+
+ $("status").textContent=
+  "Extension virtuelle 101 ou 102";
+
+}
+
+window.addEventListener("pagehide",stopTest);
+
+</script>
+
+<script src="./navigation.js"></script>
+
+</body>
+</html>
