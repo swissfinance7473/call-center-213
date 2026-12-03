@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>Grand Line Connect V28</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ background:#080d19;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:18px;
+}
+main{max-width:600px;margin:auto}
+header{text-align:center}
+h1{color:#ffd05c;font-size:26px}
+.dragon{
+ font-size:70px;
+ filter:drop-shadow(0 0 20px gold);
+ animation:float 3s infinite;
+}
+@keyframes float{
+ 50%{transform:translateY(-8px)}
+}
+.card{
+ background:#141c30;
+ border:1px solid #37e6ff;
+ border-radius:22px;
+ padding:16px;
+ margin:20px 0;
+ box-shadow:0 0 20px #37e6ff30;
+}
+input,select,button{
+ width:100%;
+ padding:14px;
+ margin:6px 0;
+ border:1px solid #536078;
+ border-radius:12px;
+ background:#24334c;
+ color:white;
+ font-size:16px;
+}
+button{background:#126c50}
+#chat{
+ height:320px;
+ overflow:auto;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ padding:10px;
+ background:#080d19;
+ border-radius:14px;
+}
+.message{
+ max-width:85%;
+ padding:12px;
+ background:#29344d;
+ border-radius:15px;
+ align-self:flex-start;
+ overflow-wrap:anywhere;
+}
+.mine{
+ background:#155548;
+ align-self:flex-end;
+}
+small{color:#aabbd0}
+@media(prefers-reduced-motion:reduce){
+ .dragon{animation:none}
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+<div class="dragon">🐉</div>
+<h1>🇩🇿 GRAND LINE CONNECT</h1>
+<small>V28 — DUAL MESSENGER LAB</small>
+</header>
+
+<section class="card">
+
+<label>Ton personnage :</label>
+
+<select id="role">
+<option value="Dragon">🐉 Dragon</option>
+<option value="Ace">🔥 Ace</option>
+</select>
+
+<p style="color:#41ffaa">
+● Synchronisation locale
+</p>
+
+<div id="chat"></div>
+
+<form id="form">
+
+<input id="message"
+placeholder="Message de test..."
+maxlength="500"
+autocomplete="off">
+
+<button>📤 ENVOYER</button>
+
+</form>
+
+<button id="clear">
+ EFFACER LES MESSAGES
+</button>
+
+<small>
+Laboratoire local sur le même navigateur.
+Aucune transmission sur Internet.
+</small>
+
+</section>
+
+</main>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const key="grand-line-chat-v28";
+
+function read(){
+
+ try{
+  return JSON.parse(
+   localStorage.getItem(key)||"[]"
+  );
+ }catch(e){
+  return [];
+ }
+
+}
+
+function render(){
+
+ $("chat").replaceChildren();
+
+ for(const m of read()){
+
+  const div=document.createElement("div");
+
+  div.className="message";
+
+  if(m.role===$("role").value){
+   div.classList.add("mine");
+  }
+
+  div.textContent=
+   m.role+" : "+m.text;
+
+  $("chat").appendChild(div);
+
+ }
+
+ $("chat").scrollTop=
+  $("chat").scrollHeight;
+
+}
+
+$("form").onsubmit=e=>{
+
+ e.preventDefault();
+
+ const text=$("message").value.trim();
+
+ if(!text)return;
+
+ const messages=read();
+
+ messages.push({
+  role:$("role").value,
+  text:text
+ });
+
+ localStorage.setItem(
+  key,
+  JSON.stringify(messages.slice(-100))
+ );
+
+ $("message").value="";
+
+ render();
+
+};
+
+$("role").onchange=render;
+
+$("clear").onclick=()=>{
+
+ localStorage.removeItem(key);
+
+ render();
+
+};
+
+window.addEventListener("storage",render);
+
+window.addEventListener("pageshow",render);
+
+document.addEventListener(
+ "visibilitychange",render
+);
+
+render();
+
+</script>
+
+</body>
+</html>
